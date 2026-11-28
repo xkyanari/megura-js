@@ -203,7 +203,7 @@ module.exports = {
 			const channel = options.getChannel('channel') ?? interaction.channel;
 			await interaction.deferReply({ flags: 64 });
 
-			// one live copy per form: take down the previous post
+			
 			const previous = await fetchFormMessage(client, form);
 			const message = await channel.send({ embeds: [formEmbed(form)], components: [fillButton(form)] });
 			await previous?.delete().catch(() => null);

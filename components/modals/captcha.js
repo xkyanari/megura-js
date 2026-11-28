@@ -9,7 +9,7 @@ module.exports = {
 	async execute(interaction) {
 		const [, token] = interaction.customId.split(':');
 		const captchaCode = interaction.fields.getTextInputValue('captchaCode').trim();
-		// one answer per captcha: taking it out of Redis means a wrong guess can't be retried
+		
 		const captchaData = await redis.getdel(`captcha:${token}`);
 
 		if (!captchaData) {
@@ -22,7 +22,7 @@ module.exports = {
 		const { text, flag, guildID, userID } = JSON.parse(captchaData);
 
 		if (interaction.guild.id !== guildID || interaction.member.id !== userID) {
-			// not this member's to answer: put it back for its owner
+			
 			await redis.set(`captcha:${token}`, captchaData, 'KEEPTTL');
 			return interaction.reply({
 				content: 'This CAPTCHA was created for a different user or server.',

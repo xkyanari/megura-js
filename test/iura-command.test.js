@@ -4,7 +4,7 @@ const { Player, Iura } = require('../src/db');
 const iura = require('../commands/slash-commands/iura');
 const { resetDb, closeAll, recorder, noop } = require('./helpers');
 
-// Runs /iura <subcommand> with the given integer options and returns what it replied.
+
 const run = async (subcommand, ints) => {
 	const rec = recorder();
 	await iura.execute({

@@ -9,7 +9,7 @@ module.exports = {
 		name: 'attack',
 	},
 	async execute(interaction) {
-		// share /attack's cooldown, so alternating the command and this button can't double the rate
+		
 		const key = `${interaction.user.id}:${interaction.guildId ?? 'dm'}:attack`;
 		const claimed = await redis.set(key, Date.now() + COOLDOWN, 'PX', COOLDOWN, 'NX');
 		if (!claimed) {

@@ -1,32 +1,32 @@
-#!/usr/bin/env bash
-# Deploys new GitHub releases of the bot on this server. A systemd timer runs
-# it every few minutes as root (scripts/install-release-watcher.sh sets it up):
-#
-#   megura-watch                 deploy the latest release if it's new
-#   megura-watch --status        show the last result and the latest release
-#   megura-watch --retry         try the latest release again after a failure
-#   megura-watch --test-notify   send a test message to the Discord webhook
-#
-# For a new release (drafts and prereleases don't count), it:
-#   1. fetches the release's tag, as the checkout's owner;
-#   2. checks the tag's commit is on main and the Tests workflow passed on it
-#      (still running: it checks again next time; failed: the release is skipped);
-#   3. runs scripts/update.sh taken from that commit, which builds, backs up,
-#      migrates, starts the bot and waits for it to be healthy, or rolls back;
-#   4. records the result in /var/lib/megura and posts it to Discord.
-# A release that failed or was skipped isn't tried again until a newer one is
-# published, or someone runs --retry.
-#
-# Git always runs as the checkout's owner. Root runs update.sh and the
-# pre-flight check as they are in the release's commit, never the copies in
-# the working tree. Docker still builds and starts from the working tree's
-# Dockerfile, docker-compose.yml and .env, which the owner can edit, so the
-# checkout's owner must be someone you'd trust as root.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 set -euo pipefail
 
 WATCH_ENV="${WATCH_ENV:-/etc/megura/watch.env}"
-# shellcheck disable=SC1090
+
 if [ -f "$WATCH_ENV" ]; then . "$WATCH_ENV"; fi
 
 REPO_DIR="${REPO_DIR:?set REPO_DIR in $WATCH_ENV}"
@@ -63,17 +63,17 @@ trap 'rm -rf "$WORK"' EXIT
 
 log() { printf '[%s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
 
-# json FILE PYTHON-EXPRESSION: prints the expression, evaluated with d = the file's JSON
+
 json() { python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); r = eval(sys.argv[2]); print("" if r is None else r)' "$1" "$2"; }
 
-# api PATH OUTFILE: GETs a GitHub API path and prints the HTTP status
+
 api() {
 	local args=(-sS -o "$2" -w '%{http_code}' --max-time 30 -H 'Accept: application/vnd.github+json' -H 'User-Agent: megura-watch')
 	if [ -n "${GITHUB_TOKEN:-}" ]; then args+=(-H "Authorization: Bearer $GITHUB_TOKEN"); fi
 	curl "${args[@]}" "$GITHUB_API/$1" || echo 000
 }
 
-# notify TEXT: posts to the Discord webhook, if one is set; never fails the run
+
 notify() {
 	[ -n "$DISCORD_WEBHOOK_URL" ] || return 0
 	python3 -c 'import json, sys; t = sys.argv[1]; print(json.dumps({"content": t if len(t) <= 1900 else t[:1900] + "\n…", "allowed_mentions": {"parse": []}}))' "$1" \
@@ -82,7 +82,7 @@ notify() {
 }
 
 state_get() { if [ -f "$STATE" ]; then sed -n "s/^$1=//p" "$STATE" | tail -n 1; fi; }
-# record TAG SHA RESULT
+
 record() { printf 'tag=%s\nsha=%s\nresult=%s\nat=%s\n' "$1" "$2" "$3" "$(date -u '+%F %T UTC')" > "$STATE"; }
 
 if [ "$MODE" = test-notify ]; then
@@ -149,7 +149,7 @@ if ! git merge-base --is-ancestor "$SHA" "origin/$BRANCH"; then
 	exit 1
 fi
 
-# the newest run of the Tests workflow on exactly this commit
+
 CODE=$(api "repos/$GITHUB_REPO/actions/runs?head_sha=$SHA&per_page=100" "$WORK/runs.json")
 [ "$CODE" = 200 ] || { log "GitHub answered $CODE for the test runs; trying again next time."; exit 1; }
 TESTS=$(python3 -c '
@@ -186,8 +186,8 @@ RC=${PIPESTATUS[0]}
 set -e
 
 if [ "$RC" = 0 ] && [ "$(git rev-parse HEAD)" = "$BEFORE" ]; then
-	# update.sh exits 0 without touching anything when the checkout already has
-	# this commit (an older commit was released, or it was deployed by hand)
+	
+	
 	record "$TAG" "$SHA" included
 	log "$TAG ($SHORT) is already included in $FROM; nothing to deploy."
 	notify "ℹ️ **$TAG** (\`$SHORT\`) is already included in the deployed version (\`$FROM\`); nothing to deploy. ${RELEASE_URL}${NOTE}"

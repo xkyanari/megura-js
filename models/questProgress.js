@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	// A player's progress on one quest objective in one day or week.
+	
 	const QuestProgress = sequelize.define(
 		'QuestProgress',
 		{
@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.INTEGER,
 				allowNull: false,
 			},
-			// 'd:2026-10-09' for a day, 'w:2026-W41' for a week (UTC)
+			
 			periodKey: {
 				type: DataTypes.STRING(16),
 				allowNull: false,

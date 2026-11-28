@@ -1,13 +1,13 @@
 const { AttachmentBuilder } = require('discord.js');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 const { request } = require('undici');
-// const { Player } = require('../src/db');
+
 
 GlobalFonts.registerFromPath('./assets/fonts/Montserrat-Bold.ttf', 'Montserrat');
 
 module.exports = async (interaction, player1, player2) => {
 	try {
-		// Background image
+		
 		const canvas = createCanvas(480, 270);
 		const context = canvas.getContext('2d');
 
@@ -20,7 +20,7 @@ module.exports = async (interaction, player1, player2) => {
 
 		context.save();
 
-		// Player 1
+		
 		context.beginPath();
 		context.arc(129.5, 135.5, 64.5, 0, Math.PI * 2, true);
 		context.closePath();
@@ -44,14 +44,14 @@ module.exports = async (interaction, player1, player2) => {
 		context.restore();
 		context.save();
 
-		// Caption for Player 1
+		
 		context.font = 'bold 20px Montserrat';
 		context.fillStyle = '#cd7f32';
 		context.textAlign = 'center';
 
 		context.fillText(player1.playerName, 129.5, 220);
 
-		// Player 2
+		
 		context.beginPath();
 		context.arc(347.5, 135.5, 64.5, 0, Math.PI * 2, true);
 		context.closePath();
@@ -76,7 +76,7 @@ module.exports = async (interaction, player1, player2) => {
 
 		context.restore();
 
-		// Caption for Player 2
+		
 		context.font = 'bold 20px Montserrat';
 		context.fillStyle = '#cd7f32';
 		context.textAlign = 'center';

@@ -1,8 +1,4 @@
-/**
- * Shared brawl escrow checks, run by brawl-escrow.test.js (real IURA moves)
- * and brawl-test-mode.test.js (nothing moves). `moves` is 1 or 0 accordingly.
- * Stakes are IURA, so the guild wallet never changes.
- */
+
 
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');

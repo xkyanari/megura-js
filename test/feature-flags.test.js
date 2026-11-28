@@ -1,5 +1,5 @@
-// Every feature the code checks with validateFeature must exist in
-// features-example.json, or it is silently off for every subscription tier.
+
+
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');

@@ -1,13 +1,10 @@
-/**
- * Day and week keys (UTC) for quests and faction scores. Weeks are ISO weeks,
- * starting on Monday.
- */
+
 
 const DAY = 24 * 60 * 60 * 1000;
 
 const dayKey = (now = Date.now()) => `d:${new Date(now).toISOString().slice(0, 10)}`;
 
-// ISO week: the week belongs to the year of its Thursday
+
 const weekKey = (now = Date.now()) => {
 	const date = new Date(now);
 	const thursday = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 3 - ((date.getUTCDay() + 6) % 7)));
@@ -29,7 +26,7 @@ const nextWeekStart = (now = Date.now()) => {
 
 const previousWeekKey = (now = Date.now()) => weekKey(now - 7 * DAY);
 
-// This week's period keys: the week's own, and each day's from Monday through today.
+
 const thisWeekKeys = (now = Date.now()) => {
 	const monday = nextWeekStart(now) - 7 * DAY;
 	const days = Array.from({ length: Math.floor((now - monday) / DAY) + 1 }, (_, i) => dayKey(monday + i * DAY));

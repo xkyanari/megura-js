@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
 				allowNull: false,
 			},
 			description: DataTypes.STRING(1024),
-			// where the panel was last posted, so changes can update it
+			
 			channelID: DataTypes.STRING,
 			messageID: DataTypes.STRING,
 		},

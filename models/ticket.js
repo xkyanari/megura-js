@@ -21,9 +21,9 @@ module.exports = (sequelize, DataTypes) => {
 				allowNull: false,
 				defaultValue: 'open',
 			},
-			// 'open' while the ticket is open, null once closed. With the unique
-			// index below this allows one open ticket per member, even if they
-			// double-click (MySQL lets any number of rows share a NULL).
+			
+			
+			
 			openSlot: {
 				type: DataTypes.STRING(8),
 				defaultValue: 'open',

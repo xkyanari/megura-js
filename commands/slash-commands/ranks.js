@@ -16,7 +16,7 @@ const board = (title, rows, unit) => {
             `);
 };
 
-// The leaderboard pages, in order: [EmbedBuilder].
+
 const rankingPages = async (guildID, now = Date.now()) => {
 	const [duels, levels, monsters, earners, quests, places, factions] = await Promise.all([
 		R.topBy(guildID, 'duelKills'),

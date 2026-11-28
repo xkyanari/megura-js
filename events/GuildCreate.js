@@ -3,9 +3,7 @@ const { Guild } = require('../src/db');
 const sendLogs = require('../functions/logs');
 const { serverID } = require('../src/vars');
 
-/**
- * This event is fired when the bot joins a server.
- */
+
 
 module.exports = {
 	name: Events.GuildCreate,

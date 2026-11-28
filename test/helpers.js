@@ -1,7 +1,7 @@
 const { sequelize } = require('../src/db');
 const redis = require('../redis');
 
-// Drops and recreates every table.
+
 const resetDb = () => sequelize.sync({ force: true });
 
 const closeAll = async () => {
@@ -9,7 +9,7 @@ const closeAll = async () => {
 	redis.disconnect();
 };
 
-// Records what a handler sends back, the way discord.js would see it.
+
 const recorder = () => {
 	const calls = [];
 	return {

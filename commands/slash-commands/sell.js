@@ -35,7 +35,7 @@ module.exports = {
 		}
 		await interaction.reply({ content: `💰 You sold ${amount} × \`${result.itemName}\` for **${result.total} IURA**.`, flags: 64 });
 	},
-	// suggests what the player can actually sell, with the price
+	
 	async autocomplete(interaction) {
 		const focused = interaction.options.getFocused().toLowerCase();
 		const player = await Player.findOne({ where: { discordID: interaction.user.id, guildID: interaction.guildId } });

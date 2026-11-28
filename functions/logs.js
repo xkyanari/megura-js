@@ -39,7 +39,7 @@ const cleanupOldLogs = async () => {
 
 const logFilePrefix = (guildId) => `guildID${guildId}_`;
 
-// Appends one line to the server's log file for today (logs/guildID<id>_<date>.log).
+
 const writeLogs = async (guildId, logEntry) => {
 	try {
 		const date = new Date().toISOString().split('T')[0];
@@ -52,8 +52,8 @@ const writeLogs = async (guildId, logEntry) => {
 	}
 };
 
-// Returns the server's most recent log entries, newest first.
-// Entries are kept for LOG_RETENTION_DAYS (see cleanupOldLogs).
+
+
 const readRecentLogs = async (guildId, count) => {
 	const resolvedLogDir = getResolvedLogDir();
 	let files;
@@ -65,7 +65,7 @@ const readRecentLogs = async (guildId, count) => {
 		throw error;
 	}
 
-	// file names end in YYYY-MM-DD, so a reverse sort is newest first
+	
 	const guildFiles = files
 		.filter((file) => file.startsWith(logFilePrefix(guildId)) && file.endsWith('.log'))
 		.sort()
@@ -80,8 +80,8 @@ const readRecentLogs = async (guildId, count) => {
 	return entries.slice(0, count);
 };
 
-// Records an event in the server's log history, and posts it to the
-// /setup logs channel when one is set.
+
+
 const sendLogs = async (client, guildId, embed, logEntry) => {
 	const sentAt = new Date();
 	await writeLogs(guildId, `<${sentAt.toISOString()}> : ${logEntry}`);
@@ -102,11 +102,7 @@ const sendLogs = async (client, guildId, embed, logEntry) => {
 	}
 };
 
-/**
- * Logs a /setup change: who made it, what changed and the new values.
- * `changes` is a list of { name, value, text }: `value` is shown in the logs
- * channel embed (mentions are fine), `text` is written to the log file.
- */
+
 const logSetupChange = (interaction, action, changes = []) => {
 	const { user } = interaction;
 	const embed = new EmbedBuilder()

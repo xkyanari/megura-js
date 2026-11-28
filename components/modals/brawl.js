@@ -40,7 +40,7 @@ module.exports = {
 				.setStyle(ButtonStyle.Primary),
 		);
 
-		// listing ids are short and random, so retry on the rare collision
+		
 		let listingId;
 		for (let attempt = 1; !listingId; attempt++) {
 			const candidate = await generateId(5);
@@ -68,13 +68,13 @@ module.exports = {
 			message = await interaction.fetchReply();
 		}
 		catch (error) {
-			// nobody can see the listing, so give the stake back right away
+			
 			await expireBrawl(listingId, guildID);
 			throw error;
 		}
 
-		// Expires the listing and refunds the challenger if nobody accepts.
-		// Queued in Redis so it still runs after a restart.
+		
+		
 		try {
 			await interaction.client.brawlQueue.add(
 				{ type: 'expire', listingId, guildID, channelId: message.channelId, messageId: message.id },

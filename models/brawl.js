@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.INTEGER,
 				allowNull: false,
 			},
-			// what the stakes are in: IURA, or ores for brawls opened before wagers switched to IURA
+			
 			currency: {
 				type: DataTypes.ENUM('iura', 'ores'),
 				allowNull: false,

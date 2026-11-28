@@ -1,35 +1,35 @@
-#!/usr/bin/env bash
-# Updates the bot on this server to the latest main, in one command:
-#
-#   bash scripts/update.sh            # update if main has new commits
-#   bash scripts/update.sh <commit>   # update to that commit of main (what CI tested)
-#   bash scripts/update.sh --force    # run every step even if nothing is new
-#
-# On a server where the checkout's owner can't run docker, root runs it with
-# DEPLOY_OWNER=<owner>: git and every file it writes (logs, backups) then go
-# through that user, so nothing in the checkout becomes root's.
-# scripts/release-watch.sh does this when a release is published. Docker still
-# builds and starts from the checkout's Dockerfile, docker-compose.yml and
-# .env, so the owner must be someone you'd trust as root.
-#
-# Steps: pull → pre-flight check → build the new image (the old bot keeps
-# running) → back up the database → stop the bot → run new migrations →
-# register slash commands → start the bot → check it stays up.
-#
-# If the build or the pre-flight check fails, nothing is stopped and the code
-# goes back to where it was. If a migration fails, or the new bot doesn't stay
-# up, the previous code and image are started again and the backup's path is
-# printed. The same happens when the update is interrupted (Ctrl-C, a closed
-# terminal, systemd stopping the watcher), so the bot is never left stopped.
-# Everything is logged to logs/update.log.
-#
-# See "Updating" and "Automatic updates" in README.md.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 set -euo pipefail
-# files git writes here are copied into the image, which runs as another user,
-# so keep them readable whatever umask the caller has (release-watch.sh: 077)
+
+
 umask 022
-# REPO_DIR: the checkout, when this runs from a copy outside it (release-watch.sh)
+
 cd "${REPO_DIR:-$(dirname "$0")/..}"
 
 BRANCH="${DEPLOY_BRANCH:-main}"
@@ -37,7 +37,7 @@ IMAGE="megura-bot"
 CONTAINER="megura-bot"
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-180}"
 HEALTH_POLL="${HEALTH_POLL:-5}"
-# an image without a HEALTHCHECK only has to stay up this long
+
 HEALTH_WAIT="${HEALTH_WAIT:-20}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-10}"
 COMMANDS_TIMEOUT="${COMMANDS_TIMEOUT:-120}"
@@ -51,7 +51,7 @@ for arg in "$@"; do
 	esac
 done
 
-# Runs a command as DEPLOY_OWNER when this runs as root, otherwise as is.
+
 OWNER="${DEPLOY_OWNER:-}"
 if [ "$(id -u)" = 0 ] && [ -n "$OWNER" ] && [ "$OWNER" != root ]; then
 	OWNER_HOME=$(getent passwd "$OWNER" | cut -d: -f6)
@@ -61,7 +61,7 @@ else
 	as_owner() { "$@"; }
 fi
 git() { as_owner env git "$@"; }
-# always this file: a docker-compose.override.yml lying around is ignored
+
 compose() { docker compose -f docker-compose.yml "$@"; }
 
 as_owner mkdir -p logs backups
@@ -80,7 +80,7 @@ step "Checking for updates on $BRANCH"
 git fetch --quiet origin "$BRANCH"
 OLD=$(git rev-parse HEAD)
 if [ -n "$TARGET" ]; then
-	# deploy exactly the commit that was tested, never a newer untested one
+	
 	[[ "$TARGET" =~ ^[0-9a-f]{7,40}$ ]] || die "not a commit ID: $TARGET"
 	NEW=$(git rev-parse --verify --quiet "$TARGET^{commit}") || die "commit $TARGET isn't in this checkout's history (git fetch)"
 	git merge-base --is-ancestor "$NEW" "origin/$BRANCH" || die "commit $TARGET isn't on $BRANCH"
@@ -101,21 +101,21 @@ fi
 git merge --quiet --ff-only "$NEW" || die "can't fast-forward to $(git rev-parse --short "$NEW") (local commits?)"
 echo "$(git log -1 --format='%h' "$OLD") → $(git log -1 --format='%h %s')"
 
-# Puts the previous code back (the database is left as it is).
+
 revert_code() {
 	git reset --quiet --keep "$OLD" && echo "Code is back at $(git log -1 --format='%h %s')."
 }
 
-# The image the bot is running now: the one to go back to, whatever
-# :latest says (an earlier update may have built an image it never started).
+
+
 RUNNING_IMAGE=$(docker inspect -f '{{.Image}}' "$CONTAINER" 2>/dev/null || true)
 
-# Points :latest back at the running image, so nothing starts the new build by accident.
+
 restore_latest() {
 	if [ -n "$RUNNING_IMAGE" ]; then docker tag "$RUNNING_IMAGE" "$IMAGE:latest"; fi
 }
 
-# Starts the previous image again, if there is one.
+
 start_previous() {
 	revert_code
 	if [ -n "$RUNNING_IMAGE" ]; then
@@ -124,14 +124,14 @@ start_previous() {
 	fi
 }
 
-# Interrupted: puts the previous version back instead of leaving the bot
-# stopped, or the code ahead of what's running (the next update would then
-# think there's nothing to do).
+
+
+
 BOT_STOPPED=false
 interrupted() {
 	trap '' INT TERM HUP
 	set +e
-	# the terminal, and the tee copying output to it, may be gone: log only
+	
 	exec > >(as_owner tee -a logs/update.log >/dev/null) 2>&1
 	step "Interrupted; putting the previous version back"
 	docker rm -f "$CONTAINER-commands" >/dev/null 2>&1
@@ -147,8 +147,8 @@ interrupted() {
 trap interrupted INT TERM HUP
 
 step "Pre-flight check"
-# the committed script, not the working tree's copy, which the checkout's owner
-# could change after the local-changes check; $0 is its path, so it finds the repo
+
+
 if ! PREFLIGHT_SCRIPT=$(git show "$NEW:$PREFLIGHT") || ! bash -c "$PREFLIGHT_SCRIPT" "$PREFLIGHT"; then
 	revert_code
 	die "the pre-flight check found problems (listed above); the bot was not touched"
@@ -173,7 +173,7 @@ fi
 DUMP=$(command -v mysqldump || command -v mariadb-dump || true)
 [ -n "$DUMP" ] || { restore_latest; revert_code; die "mysqldump (or mariadb-dump) isn't installed; install mysql-client, or the backup can't be made"; }
 BACKUP="backups/$DB_NAME-$(date -u '+%Y%m%d-%H%M%S')-$(git rev-parse --short "$OLD").sql.gz"
-# the password goes through the environment, never on the command line
+
 if ! MYSQL_PWD="$DB_PASS" "$DUMP" --single-transaction --no-tablespaces --routines \
 	-h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" | gzip | as_owner sh -c 'umask 077 && cat > "$1"' sh "$BACKUP"; then
 	rm -f "$BACKUP"
@@ -195,8 +195,8 @@ if ! compose run --rm bot node scripts/migrate.js; then
 fi
 
 step "Registering slash commands (up to ${COMMANDS_TIMEOUT}s)"
-# a time limit, so a hang can't keep the bot stopped; the name lets a run
-# that was cut off be removed
+
+
 COMMANDS_OK=true
 if ! timeout "$COMMANDS_TIMEOUT" docker compose -f docker-compose.yml run --rm --name "$CONTAINER-commands" bot node deploy.js; then
 	COMMANDS_OK=false
@@ -205,8 +205,8 @@ fi
 
 step "Starting the bot and waiting for it to be healthy (up to ${HEALTH_TIMEOUT}s)"
 compose up -d --no-build
-# healthy: the container's HEALTHCHECK passes, i.e. the bot is logged in to
-# Discord (functions/health.js). A crash, a restart or "unhealthy" fails at once.
+
+
 HEALTHY=false
 STARTED=$SECONDS
 while :; do

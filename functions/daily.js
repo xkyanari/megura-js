@@ -1,10 +1,6 @@
 const { sequelize, Player, moveIura } = require('../src/db');
 
-/**
- * Daily quest rewards. Claiming again within STREAK_WINDOW of the last claim
- * keeps the streak going; each day of streak adds STREAK_BONUS to the reward,
- * up to MAX_STREAK_BONUS_DAYS days' worth. (The 24h cooldown is /daily's own.)
- */
+
 
 const STREAK_WINDOW = 48 * 60 * 60 * 1000;
 const STREAK_BONUS = 0.1;
@@ -16,7 +12,7 @@ const nextStreak = (lastDailyAt, streak, now) =>
 const streakReward = (questReward, streak) =>
 	Math.floor(questReward * (1 + STREAK_BONUS * Math.min(Math.max(streak - 1, 0), MAX_STREAK_BONUS_DAYS)));
 
-// Pays the quest reward with the streak bonus. Returns { streak, reward }.
+
 const claimDaily = (accountID, questReward, now = Date.now()) => sequelize.transaction(async (transaction) => {
 	const player = await Player.findByPk(accountID, { transaction, lock: transaction.LOCK.UPDATE });
 	if (!player) throw new Error('profile not found');

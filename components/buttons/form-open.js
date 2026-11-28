@@ -1,6 +1,6 @@
 const { findForm, formFields, buildModal } = require('../../functions/form');
 
-// Opens the form's pop-up; components/modals/form-submit.js handles the answers.
+
 module.exports = {
 	data: {
 		name: 'form-open',

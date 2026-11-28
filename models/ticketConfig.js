@@ -10,7 +10,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.STRING,
 				allowNull: false,
 			},
-			// category new ticket channels go in; null puts them at the top of the server
+			
 			categoryID: DataTypes.STRING,
 		},
 		{

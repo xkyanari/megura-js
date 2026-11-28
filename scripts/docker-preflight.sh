@@ -1,15 +1,15 @@
-#!/usr/bin/env bash
-# Checks that this server is ready to run the bot with Docker Compose.
-# Run from the repository root after `git pull`, before stopping pm2:
-#
-#   bash scripts/docker-preflight.sh
-#
-# It changes nothing. Each problem is printed with the command that fixes it.
+
+
+
+
+
+
+
 
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
-APP_UID=1000 # the `node` user the container runs as
+APP_UID=1000 
 fails=0
 warns=0
 
@@ -18,7 +18,7 @@ warn() { printf '  \033[33mWARN\033[0m  %s\n' "$1"; warns=$((warns + 1)); }
 fail() { printf '  \033[31mFAIL\033[0m  %s\n' "$1"; fails=$((fails + 1)); }
 fix() { printf '        fix: %s\n' "$1"; }
 
-# json_get FILE KEY -> prints the value (empty if missing); exits non-zero on invalid JSON
+
 json_get() {
 	python3 - "$1" "$2" <<'PY'
 import json, sys
@@ -32,7 +32,7 @@ print('' if value is None else value)
 PY
 }
 
-# readable_by_app FILE -> true if uid 1000 can read it (owner, group or other)
+
 readable_by_app() {
 	local uid gid mode
 	read -r uid gid mode < <(stat -c '%u %g %a' "$1")
@@ -103,8 +103,8 @@ echo "Configuration"
 check_file config.json config-example.json
 check_file assets/features.json assets/features-example.json
 
-# New features ship with a flag in features-example.json; a flag missing from
-# features.json counts as "off", so the feature stays disabled on every tier.
+
+
 if [ -f assets/features.json ] && [ -r assets/features.json ]; then
 	missing=$(python3 - assets/features.json assets/features-example.json <<'PY' 2>/dev/null
 import json, sys

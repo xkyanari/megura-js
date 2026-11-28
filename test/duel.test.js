@@ -40,7 +40,7 @@ describe('duel payout', () => {
 	test('the winner takes 15% of the loser\'s wallet as it is at the end, rounded down', async () => {
 		const winner = await createPlayer('W1', 500);
 		const loser = await createPlayer('L1', 1000);
-		// the loser spent most of their wallet during the battle
+		
 		await Iura.update({ walletAmount: 333 }, { where: { accountID: loser.accountID } });
 
 		const amount = await D.settleDuel({ winner, loser, challengerWon: true });
@@ -136,7 +136,7 @@ describe('duel checks', () => {
 		await D.runDuel(otherBot, { id: 'X', bot: true });
 		assert.match(otherBot.rec.content(0), /cannot duel with bots/);
 
-		// the "Request for Duel" menu passes a User: this used to crash on player2.user.tag
+		
 		const noProfile = fakeInteraction('ME');
 		await D.runDuel(noProfile, { id: 'NOBODY', tag: 'Nobody#0001', username: 'nobody' });
 		assert.match(noProfile.rec.content(1), /Nobody#0001 does not have a voyager profile/);

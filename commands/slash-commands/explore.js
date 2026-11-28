@@ -93,7 +93,7 @@ module.exports = {
 				found = await E.search(player);
 			}
 			catch (error) {
-				// a search that broke shouldn't cost the cooldown
+				
 				await redis.del(key);
 				throw error;
 			}

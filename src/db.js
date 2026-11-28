@@ -7,7 +7,7 @@ const {
 	mysql_port,
 } = require('../config.json');
 
-// Connecting to the database using Sequelize -----------------
+
 
 const sequelize = new Sequelize(mysql_dbname, mysql_dbuser, mysql_dbpass, {
 	host: mysql_host,
@@ -47,7 +47,7 @@ Player.hasMany(Item, { as: 'item', foreignKey: 'accountID' });
 RolePanel.hasMany(RolePanelRole, { as: 'roles', foreignKey: 'panelId', onDelete: 'CASCADE' });
 Form.hasMany(FormField, { as: 'fields', foreignKey: 'formId', onDelete: 'CASCADE' });
 
-// Atomic balance helpers -----------------
+
 
 const { Op } = Sequelize;
 
@@ -63,9 +63,9 @@ const assertAmount = (amount) => {
 	}
 };
 
-// Moves `amount` from one balance column to another in a single UPDATE.
-// Pass null for `from` to only credit, or null for `to` to only debit.
-// A debit never lets the source column go negative.
+
+
+
 async function moveIura(accountID, from, to, amount, transaction) {
 	assertAmount(amount);
 
@@ -87,8 +87,8 @@ async function moveIura(accountID, from, to, amount, transaction) {
 	}
 }
 
-// Moves a player's ores into the guild wallet (e.g. a brawl stake).
-// Throws 'insufficient funds' without changing anything if the player can't cover it.
+
+
 async function escrowOres(discordID, guildID, amount, transaction) {
 	assertAmount(amount);
 
@@ -101,8 +101,8 @@ async function escrowOres(discordID, guildID, amount, transaction) {
 	await Guild.increment({ walletAmount: amount }, { where: { guildID }, transaction });
 }
 
-// Pays ores from the guild wallet back to a player (e.g. a brawl payout or refund).
-// If the player no longer has a profile, the ores stay in the guild wallet.
+
+
 async function releaseOres(discordID, guildID, amount, transaction) {
 	assertAmount(amount);
 
@@ -116,21 +116,21 @@ async function releaseOres(discordID, guildID, amount, transaction) {
 	return true;
 }
 
-// savings (the 'stake' balance)
+
 Reflect.defineProperty(Player.prototype, 'stake', {
 	value: async function stake() {
 		return Iura.findAll({ where: { guildID: this.guildID } });
 	},
 });
 
-// check balance
+
 Reflect.defineProperty(Player.prototype, 'balance', {
 	value: async function balance() {
 		return Iura.findOne({ where: { accountID: this.accountID } });
 	},
 });
 
-// lookup items
+
 Reflect.defineProperty(Player.prototype, 'getItems', {
 	value: async function getItems(equipped) {
 		const whereClause = { accountID: this.accountID };
@@ -167,7 +167,7 @@ Reflect.defineProperty(Player.prototype, 'updateItem', {
 	},
 });
 
-// adds only the item (no deduction of payment yet) to the user's inventory
+
 Reflect.defineProperty(Player.prototype, 'addItem', {
 	value: async function addItem(item, amount = 1) {
 		assertAmount(amount);
@@ -175,14 +175,14 @@ Reflect.defineProperty(Player.prototype, 'addItem', {
 
 		if (!shopItem) return;
 
-		// lock the player so two purchases at once add both, into one row
+		
 		return sequelize.transaction(async (transaction) => {
 			await Player.findByPk(this.accountID, { transaction, lock: transaction.LOCK.UPDATE });
 			const [added] = await Item.increment(
 				{ quantity: amount },
 				{ where: { accountID: this.accountID, itemName: item }, transaction },
 			);
-			// MySQL reports affected rows as [[rows, count]] for increment
+			
 			const count = Array.isArray(added) ? added[1] : added;
 			if (!count) {
 				await Item.create({ accountID: this.accountID, itemName: item, quantity: amount }, { transaction });
@@ -191,8 +191,8 @@ Reflect.defineProperty(Player.prototype, 'addItem', {
 	},
 });
 
-// Adds an item to a server's special shop. Returns false if the ID or name is
-// already used by that server or by the global shop (purchases look items up by name).
+
+
 Reflect.defineProperty(Shop, 'addItem', {
 	value: async function addItem(itemName, price, quantity, item_ID, category, guildID) {
 		const clash = await this.findOne({
@@ -207,14 +207,14 @@ Reflect.defineProperty(Shop, 'addItem', {
 	},
 });
 
-// removes an item from a server's special shop
+
 Reflect.defineProperty(Shop, 'removeItem', {
 	value: async function removeItem(item_ID, guildID) {
 		return this.destroy({ where: { item_ID, guildID } });
 	},
 });
 
-// updates an item in a server's special shop
+
 Reflect.defineProperty(Shop, 'updateItem', {
 	value: async function updateItem({ item_ID, guildID, price, stock }) {
 		const updatedValues = {};
@@ -228,7 +228,7 @@ Reflect.defineProperty(Shop, 'updateItem', {
 	},
 });
 
-// wallet ---> bank (type 'wallet'), or bank ---> stake (type 'bank')
+
 Reflect.defineProperty(Player.prototype, 'deposit', {
 	value: async function deposit(amount, type = 'bank') {
 		if (type === 'wallet') return moveIura(this.accountID, 'wallet', 'bank', amount);
@@ -237,7 +237,7 @@ Reflect.defineProperty(Player.prototype, 'deposit', {
 	},
 });
 
-// bank ---> wallet (type 'bank'), or stake ---> bank (type 'stake')
+
 Reflect.defineProperty(Player.prototype, 'withdraw', {
 	value: async function withdraw(amount, type) {
 		if (type === 'bank') return moveIura(this.accountID, 'bank', 'wallet', amount);
@@ -246,14 +246,14 @@ Reflect.defineProperty(Player.prototype, 'withdraw', {
 	},
 });
 
-// adds IURA to the wallet
+
 Reflect.defineProperty(Player.prototype, 'addIura', {
 	value: async function addIura(amount) {
 		return moveIura(this.accountID, null, 'wallet', amount);
 	},
 });
 
-// deducts IURA from the wallet; throws 'insufficient funds' if it can't cover it
+
 Reflect.defineProperty(Player.prototype, 'spendIura', {
 	value: async function spendIura(amount) {
 		return moveIura(this.accountID, 'wallet', null, amount);
@@ -294,7 +294,7 @@ Reflect.defineProperty(Player.prototype, 'updateStats', {
 					this.armor = itemName;
 				}
 
-				// quantity --> equippedAmount
+				
 				await Item.increment(
 					{ equippedAmount: amount },
 					{ where: { accountID: this.accountID, itemName } },
@@ -313,7 +313,7 @@ Reflect.defineProperty(Player.prototype, 'updateStats', {
 					this.armor = 'Basic Clothes';
 				}
 
-				// equippedAmount --> quantity
+				
 				await Item.decrement(
 					{ equippedAmount: amount },
 					{ where: { accountID: this.accountID, itemName } },

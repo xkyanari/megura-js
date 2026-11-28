@@ -24,7 +24,7 @@ module.exports = {
 			limit: 1,
 		});
 		if (!quest.length) {
-			// the handler clears the cooldown, so they can try again once quests exist
+			
 			throw new Error('no daily quests configured');
 		}
 

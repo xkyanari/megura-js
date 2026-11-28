@@ -2,22 +2,19 @@ const { QueryTypes } = require('sequelize');
 const { sequelize, Player, QuestProgress, Exploration } = require('../src/db');
 const { weekKey, thisWeekKeys } = require('./period');
 
-/**
- * Leaderboards for /rankings and the weekly numbers on /profile. Every board
- * is limited to the server's own players: [{ playerName, value }], best first.
- */
+
 
 const TOP = 10;
 
 const top = (sql, replacements) => sequelize.query(sql, { replacements, type: QueryTypes.SELECT })
 	.then((rows) => rows.map((row) => ({ playerName: row.playerName, value: Number(row.value) })));
 
-// A column of Player: duelKills, level, monsterKills, iuraEarned.
+
 const topBy = async (guildID, attribute) =>
 	(await Player.findAll({ where: { guildID }, order: [[attribute, 'DESC']], limit: TOP }))
 		.map((player) => ({ playerName: player.playerName, value: player[attribute] ?? 0 }));
 
-// Daily and weekly quests completed this week (UTC, from Monday).
+
 const topQuestsThisWeek = (guildID, now = Date.now()) => top(
 	'SELECT p.`playerName`, COUNT(*) AS `value` FROM `QuestProgress` q JOIN `Player` p ON p.`accountID` = q.`accountID` '
 	+ 'WHERE p.`guildID` = ? AND q.`completed` = TRUE AND q.`periodKey` IN (?) '
@@ -31,7 +28,7 @@ const topDiscoveries = (guildID) => top(
 	[guildID, TOP],
 );
 
-// Points scored for either faction this week.
+
 const topFactionScorers = (guildID, now = Date.now()) => top(
 	'SELECT p.`playerName`, SUM(c.`points`) AS `value` FROM `FactionContribution` c JOIN `Player` p ON p.`accountID` = c.`accountID` '
 	+ 'WHERE c.`guildID` = ? AND p.`guildID` = ? AND c.`weekKey` = ? '

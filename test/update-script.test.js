@@ -5,12 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync, spawn, spawnSync } = require('node:child_process');
 
-/**
- * Runs scripts/update.sh against a throwaway git "server" checkout, with
- * docker and mysqldump replaced by stubs that log their arguments. Checks the
- * step order, that nothing is touched when there's nothing new, and that a
- * failed build, migration or start puts the previous version back.
- */
+
 
 const ROOT = path.resolve(__dirname, '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'update-sh-'));
@@ -46,8 +41,8 @@ const update = (env = {}, args = []) => {
 
 before(() => {
 	fs.mkdirSync(STUBS);
-	// docker: logs each call; FAIL_BUILD / FAIL_MIGRATE / HANG_MIGRATE / HANG_COMMANDS / HEALTH_STATE steer it.
-	// HEALTH_STATE is "running restarts health", as update.sh asks docker inspect.
+	
+	
 	stub('docker', `echo "$*" >> ${JSON.stringify(CALLS)}
 case "$*" in
 	"compose -f docker-compose.yml build") [ -n "\${FAIL_BUILD:-}" ] && exit 1 ;;
@@ -94,7 +89,7 @@ describe('scripts/update.sh', () => {
 		assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'in order');
 		assert.ok(run.calls.includes('tag sha256:old megura-bot:previous'), 'the old image is kept for rollback');
 
-		// the backup: password only through the environment, never in arguments or the log
+		
 		const backups = fs.readdirSync(path.join(SERVER, 'backups'));
 		assert.equal(backups.length, 1);
 		assert.match(backups[0], /^megura-\d{8}-\d{6}-[0-9a-f]+\.sql\.gz$/);
@@ -164,7 +159,7 @@ describe('scripts/update.sh', () => {
 		assert.equal(run.status, 0, run.output);
 		assert.equal(git(SERVER, 'rev-parse', 'HEAD'), tested);
 
-		// a run for an older commit after a newer one went out doesn't go backwards
+		
 		const older = update({}, [git(SERVER, 'rev-parse', 'HEAD~1')]);
 		assert.equal(older.status, 0);
 		assert.match(older.output, /Already running/);
@@ -186,7 +181,7 @@ describe('scripts/update.sh', () => {
 	});
 
 	test('the pre-flight check is the committed one, not the working tree\'s copy', () => {
-		// stands in for the owner editing it after the local-changes check passed
+		
 		const preflight = path.join(SERVER, 'scripts', 'preflight-ok.sh');
 		git(SERVER, 'update-index', '--assume-unchanged', 'scripts/preflight-ok.sh');
 		fs.writeFileSync(preflight, 'echo edited preflight\nexit 1\n');
@@ -227,7 +222,7 @@ describe('scripts/update.sh', () => {
 		const previous = git(SERVER, 'rev-parse', 'HEAD');
 		pushCommit('v9');
 		fs.rmSync(CALLS, { force: true });
-		// its own process group, so the signal reaches everything, like Ctrl-C in a terminal
+		
 		const child = spawn('bash', ['scripts/update.sh'], {
 			cwd: SERVER,
 			detached: true,
@@ -245,7 +240,7 @@ describe('scripts/update.sh', () => {
 		assert.ok(calls.includes('tag sha256:old megura-bot:latest'));
 		assert.equal(calls.at(-1), 'compose -f docker-compose.yml up -d --no-build', 'the previous version is started');
 		assert.equal(git(SERVER, 'rev-parse', 'HEAD'), previous);
-		// the terminal may be gone, so this only goes to the log
+		
 		const log = fs.readFileSync(path.join(SERVER, 'logs', 'update.log'), 'utf8');
 		assert.match(log, /Interrupted; putting the previous version back/);
 		assert.match(log, /FAILED: the update was interrupted\. The database backup from before any migrations is backups\/megura-/);
@@ -253,7 +248,7 @@ describe('scripts/update.sh', () => {
 
 	test('files the update writes stay readable by others, even under a strict umask', () => {
 		const tip = pushCommit('v10');
-		// as the watcher calls it: release-watch.sh runs with umask 077
+		
 		const run = spawnSync('bash', ['-c', 'umask 077 && exec bash scripts/update.sh'], {
 			cwd: SERVER,
 			encoding: 'utf8',
@@ -261,7 +256,7 @@ describe('scripts/update.sh', () => {
 		});
 		assert.equal(run.status, 0, run.stdout + run.stderr);
 		assert.equal(git(SERVER, 'rev-parse', 'HEAD'), tip);
-		// the container's user isn't the checkout's owner
+		
 		assert.equal(fs.statSync(path.join(SERVER, 'version.txt')).mode & 0o044, 0o044);
 	});
 

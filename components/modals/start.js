@@ -21,7 +21,7 @@ module.exports = {
 			});
 		}
 
-		// two /start pop-ups submitted together must not create two profiles
+		
 		const lockKey = `start:${guild.id}:${member.id}`;
 		if (!await redis.set(lockKey, '1', 'PX', 10000, 'NX')) {
 			return interaction.reply({ content: 'Your profile is being created. Please wait a moment.', flags: 64 });

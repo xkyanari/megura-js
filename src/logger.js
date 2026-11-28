@@ -1,7 +1,7 @@
 const winston = require('winston');
 require('winston-daily-rotate-file');
 
-// time is in UTC
+
 
 const consoleTransport = new winston.transports.Console();
 

@@ -1,16 +1,9 @@
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFlagsBits, roleMention } = require('discord.js');
 const { RolePanel, RolePanelRole } = require('../src/db');
 
-/**
- * Button roles: a panel is a message with one button per role. Clicking a
- * button gives the role to the member, or takes it away if they have it.
- *
- * Every click is re-checked against the database and the server's current
- * roles, so a role removed from a panel, or moved above Dahlia, stops working
- * even on panels posted earlier.
- */
 
-// Discord allows 5 rows of 5 buttons per message.
+
+
 const MAX_ROLES = 25;
 
 const CUSTOM_EMOJI = /^<a?:\w{2,32}:\d{17,20}>$/;
@@ -25,10 +18,7 @@ const REFUSALS = {
 	hierarchy: 'That role is above my highest role. Move my role above it in **Server Settings → Roles**.',
 };
 
-/**
- * Returns why Dahlia can't give `role` to members, or null if it can.
- * One of the REFUSALS keys.
- */
+
 const assignRefusal = (guild, role) => {
 	if (role.id === guild.id) return 'everyone';
 	if (role.managed) return 'managed';
@@ -38,7 +28,7 @@ const assignRefusal = (guild, role) => {
 	return null;
 };
 
-// Staff given /roles can only hand out roles below their own, like Discord's own rule.
+
 const outranks = (member, role, guild) =>
 	member.id === guild.ownerId || member.roles.highest.position > role.position;
 
@@ -74,7 +64,7 @@ const fetchPanelMessage = async (client, panel) => {
 	return channel ? channel.messages.fetch(panel.messageID).catch(() => null) : null;
 };
 
-// Updates the posted panel after its roles change. Returns false if it's no longer there.
+
 const refreshPanel = async (client, panel) => {
 	const message = await fetchPanelMessage(client, panel);
 	if (!message) return false;
@@ -82,11 +72,7 @@ const refreshPanel = async (client, panel) => {
 	return true;
 };
 
-/**
- * Gives or takes a panel role for the member who clicked.
- * Returns { ok: true, added, roleId } or { ok: false, reason } with reason
- * 'gone' (no longer on the panel) or one of the REFUSALS keys.
- */
+
 const toggleRole = async (interaction, panelId, roleId) => {
 	const { guild, member } = interaction;
 	const entry = await RolePanelRole.findOne({ where: { panelId, roleId } });

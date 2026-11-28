@@ -1,6 +1,6 @@
 const { Events, ActivityType } = require('discord.js');
 const { sequelize } = require('../src/db');
-// const { port } = require('../config.json');
+
 const Queue = require('bull');
 const { startVoteServer } = require('../server');
 const { redisURL } = require('../redis');
@@ -20,9 +20,7 @@ catch (e) {
 	process.exit();
 }
 
-/**
- * This event is fired once the bot is connected.
- */
+
 
 module.exports = {
 	name: Events.ClientReady,
@@ -55,7 +53,7 @@ module.exports = {
 			await sequelize.sync(sync.default);
 		}
 		catch (error) {
-			// without the database nothing works: exit so Docker (or pm2) restarts the bot
+			
 			console.error('Could not connect to the database:', error);
 			process.exit(1);
 		}
@@ -65,7 +63,7 @@ module.exports = {
 		setInterval(cleanupOldLogs, 24 * 60 * 60 * 1000);
 
 
-		// Brawl expiry and settle timeouts (see functions/brawlWager.js)
+		
 		const brawlQueue = new Queue('brawlQueue', redisURL);
 		client.brawlQueue = brawlQueue;
 
@@ -73,7 +71,7 @@ module.exports = {
 			const expired = await processBrawlJob(job.data);
 			const { channelId, messageId } = job.data;
 
-			// remove the listing that nobody accepted
+			
 			if (expired && channelId && messageId) {
 				const channel = await client.channels.fetch(channelId).catch(() => null);
 				await channel?.messages.delete(messageId).catch((err) => {
@@ -82,12 +80,12 @@ module.exports = {
 			}
 		});
 
-		// Deleting closed ticket channels (see functions/ticket.js)
+		
 		const ticketQueue = new Queue('ticketQueue', redisURL);
 		client.ticketQueue = ticketQueue;
 		ticketQueue.process((job) => processTicketJob(client, job.data));
 
-		// last: the container only reports healthy once everything above has started
+		
 		startHeartbeat(client);
 	},
 };
