@@ -1,9 +1,7 @@
 const { Events, EmbedBuilder } = require('discord.js');
 const sendLogs = require('../functions/logs');
 
-/**
- * This event is fired when a role is updated in the guild.
- */
+
 
 module.exports = {
 	name: Events.GuildRoleUpdate,

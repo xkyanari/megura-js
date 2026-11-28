@@ -11,7 +11,7 @@ const { resetDb, closeAll, recorder } = require('./helpers');
 
 const GUILD = 'GR';
 
-// Server roles by position: Dahlia's own role sits at 10.
+
 const serverRoles = [
 	{ id: GUILD, name: '@everyone', position: 0, managed: false },
 	{ id: 'GAMER', name: 'Gamer', position: 2, managed: false },
@@ -223,7 +223,7 @@ describe('/roles and the role buttons', () => {
 		assert.match(lastText(await add('GAMER', { strings: { emoji: 'gamer' } })), /doesn't look like an emoji/);
 		assert.equal(await RolePanelRole.count({ where: { panelId: panel.id } }), 0);
 
-		// the owner may add any role Dahlia can give, whatever their own roles
+		
 		assert.match(lastText(await add('MOD', { member: fakeMember('OWNER', 0) })), /Added/);
 
 		await RolePanelRole.bulkCreate(Array.from({ length: R.MAX_ROLES - 1 }, (_, i) => ({ panelId: panel.id, roleId: `X${i}`, label: 'x' })));
@@ -236,9 +236,9 @@ describe('/roles and the role buttons', () => {
 		await RolePanelRole.create({ panelId: panel.id, roleId: 'ART', label: 'Art' });
 		const member = fakeMember('U2');
 
-		// a forged custom ID for a role that was never on the panel
+		
 		assert.match(await click(client, `role-toggle:${panel.id}:ADMIN`, member), /no longer on this panel/);
-		// the panel belongs to another server
+		
 		const other = { ...fakeGuild(), id: 'OTHER' };
 		assert.match(await click(client, `role-toggle:${panel.id}:ART`, member, other), /no longer on this panel/);
 

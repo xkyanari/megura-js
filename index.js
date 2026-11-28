@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const logs = require('discord-logs');
 
-// Discord bot
+
 const client = new Client({
 	intents: [
 		GatewayIntentBits.Guilds,
@@ -18,8 +18,8 @@ const client = new Client({
 		GatewayIntentBits.DirectMessageTyping,
 		GatewayIntentBits.DirectMessageReactions,
 	],
-	// Keep memory bounded: every hour, drop cached messages older than 30 minutes.
-	// The longest reaction collector (arena, 7 minutes) is well inside that window.
+	
+	
 	sweepers: {
 		...Options.DefaultSweeperSettings,
 		messages: {
@@ -38,7 +38,7 @@ client.menus = new Collection();
 client.modals = new Collection();
 client.cooldown = new Collection();
 
-// For registering slash commands -----------------
+
 
 const slashCommandsPath = path.join(__dirname, 'commands', 'slash-commands');
 const slashCommandFiles = fs
@@ -58,7 +58,7 @@ for (const file of slashCommandFiles) {
 	}
 }
 
-// For running events -----------------
+
 
 const eventsPath = path.join(__dirname, 'events');
 const eventFiles = fs
@@ -76,7 +76,7 @@ for (const file of eventFiles) {
 	}
 }
 
-// For running components -----------------
+
 
 const componentsPath = path.join(__dirname, 'components');
 const componentFolders = fs.readdirSync(componentsPath);
@@ -89,7 +89,7 @@ for (const folder of componentFolders) {
 	const { buttons, menus, modals } = client;
 
 	switch (
-		folder // buttons
+		folder 
 	) {
 		case 'buttons':
 			for (const file of componentFiles) {
@@ -98,7 +98,7 @@ for (const folder of componentFolders) {
 			}
 			break;
 
-			// select menus
+			
 		case 'menus':
 			for (const file of componentFiles) {
 				const menu = require(path.join(folderPath, file));
@@ -106,7 +106,7 @@ for (const folder of componentFolders) {
 			}
 			break;
 
-			// modals
+			
 		case 'modals':
 			for (const file of componentFiles) {
 				const modal = require(path.join(folderPath, file));
@@ -118,12 +118,12 @@ for (const folder of componentFolders) {
 	}
 }
 
-// Log errors from promises nothing awaits (timers, collectors) instead of letting Node exit the bot.
+
 process.on('unhandledRejection', (error) => {
 	console.error('Unhandled promise rejection:', error);
 });
 
-// If the bot can't log in, exit so Docker (or pm2) restarts it instead of idling offline.
+
 client.login(token).catch((error) => {
 	console.error('Failed to log in to Discord:', error);
 	process.exit(1);

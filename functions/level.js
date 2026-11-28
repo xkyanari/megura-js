@@ -6,12 +6,7 @@ const {
 	expPoints,
 } = require('../src/vars');
 
-/**
- * Levels a player up as far as their EXP allows. Each stat grows by the
- * difference between its value at the new level and at the old one, so the
- * result is the same whether levels come one at a time or several at once.
- * Locks the player, so two rewards finishing together can't level up twice.
- */
+
 module.exports = (guildID, discordID) => sequelize.transaction(async (transaction) => {
 	const player = await Player.findOne({ where: { discordID, guildID }, transaction, lock: transaction.LOCK.UPDATE });
 

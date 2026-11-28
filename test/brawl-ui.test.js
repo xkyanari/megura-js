@@ -17,7 +17,7 @@ const iura = async (id) => {
 	return (await Iura.findByPk(player.accountID)).walletAmount;
 };
 
-// A modal/button interaction whose channel creation fails, like a bot missing Manage Channels.
+
 const interaction = (userId, extra = {}) => {
 	const rec = recorder();
 	return {

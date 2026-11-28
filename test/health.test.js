@@ -6,10 +6,7 @@ const path = require('node:path');
 const { Status } = require('discord.js');
 const { beat, startHeartbeat } = require('../functions/health');
 
-/**
- * The Docker HEALTHCHECK only passes while functions/health.js keeps its file
- * fresh, and it should only do that while the bot is connected to Discord.
- */
+
 
 describe('health heartbeat', () => {
 	const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'health-')), 'alive');

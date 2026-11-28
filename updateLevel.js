@@ -1,7 +1,7 @@
 const { Player } = require('./src/db');
 const { attackPerLevel, defensePerLevel, healthPerLevel } = require('./src/vars');
 
-// Update player stats based on level
+
 async function updatePlayerStats() {
 	const players = await Player.findAll();
 

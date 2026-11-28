@@ -11,15 +11,11 @@ const {
 } = require('discord.js');
 const { Form, FormField } = require('../src/db');
 
-/**
- * Forms: an admin defines up to 5 questions; members click "Fill in" and
- * answer them in a Discord pop-up, and Dahlia posts the answers to the form's
- * response channel. Answers are not stored in the database.
- */
 
-// Discord pop-ups hold at most 5 text inputs.
+
+
 const MAX_FIELDS = 5;
-// Each answer becomes an embed field, which holds up to 1024 characters.
+
 const MAX_ANSWER = 1024;
 
 const findForm = (id, guildID) => Form.findOne({ where: { id, guildID } });
@@ -55,7 +51,7 @@ const formEmbed = (form) => new EmbedBuilder()
 	.setColor(0xcd7f32)
 	.setDescription(form.description || 'Click **Fill in** to answer.');
 
-// Reads an answer, or null if the question was added after the member opened the form.
+
 const answerFor = (fields, field) => {
 	try {
 		return fields.getTextInputValue(inputId(field));
@@ -77,7 +73,7 @@ const submissionEmbed = (form, fields, answers, user) => new EmbedBuilder()
 	.setFooter({ text: `Form #${form.id} · User ID ${user.id}` })
 	.setTimestamp();
 
-// Whether Dahlia can post submissions in `channel`.
+
 const canPostIn = (channel, guild) => Boolean(channel.permissionsFor(guild.members.me)?.has([
 	PermissionFlagsBits.ViewChannel,
 	PermissionFlagsBits.SendMessages,
@@ -90,11 +86,7 @@ const fetchFormMessage = async (client, form) => {
 	return channel ? channel.messages.fetch(form.messageID).catch(() => null) : null;
 };
 
-/**
- * Posts a submission to the form's response channel. Returns { ok: true } or
- * { ok: false, reason } with reason 'gone' (form deleted or emptied) or
- * 'no channel' (the response channel is missing).
- */
+
 const submitForm = async (interaction, formId) => {
 	const { guild, client, user } = interaction;
 	const form = await findForm(formId, guild.id);

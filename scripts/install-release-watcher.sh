@@ -1,15 +1,15 @@
-#!/usr/bin/env bash
-# Sets up automatic deploys of new GitHub releases on this server. Run it once
-# with sudo, from any directory, by a user who can run docker through sudo:
-#
-#   sudo bash /path/to/megura-js/scripts/install-release-watcher.sh
-#
-# It installs scripts/release-watch.sh as /usr/local/sbin/megura-watch (owned
-# by root, so the checkout's owner can't change the watcher itself), writes its
-# settings to /etc/megura/watch.env, and starts a systemd timer that runs it
-# every 5 minutes. Deploys still use the checkout's Docker files, so the
-# checkout's owner must be someone you'd trust as root. Run it again after a release changes release-watch.sh; the
-# settings are kept. See "Automatic updates" in README.md.
+
+
+
+
+
+
+
+
+
+
+
+
 
 set -euo pipefail
 
@@ -38,18 +38,18 @@ fi
 
 install -d -o root -g root -m 755 /usr/local/sbin
 install -d -o root -g root -m 700 /etc/megura /var/lib/megura
-# taken from git, not the working tree, so it's exactly the committed file
+
 owner_git show HEAD:scripts/release-watch.sh > /usr/local/sbin/megura-watch.new
 chown root:root /usr/local/sbin/megura-watch.new
 chmod 755 /usr/local/sbin/megura-watch.new
 mv /usr/local/sbin/megura-watch.new /usr/local/sbin/megura-watch
 
-# keep an existing webhook URL and token when re-run
+
 WEBHOOK="" TOKEN=""
 if [ -f "$ENV_FILE" ]; then
-	# shellcheck disable=SC1090
+	
 	WEBHOOK=$(. "$ENV_FILE"; echo "${DISCORD_WEBHOOK_URL:-}")
-	# shellcheck disable=SC1090
+	
 	TOKEN=$(. "$ENV_FILE"; echo "${GITHUB_TOKEN:-}")
 fi
 if [ -z "$WEBHOOK" ] && [ -t 0 ]; then

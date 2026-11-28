@@ -15,8 +15,8 @@ const { resetDb, closeAll, recorder } = require('./helpers');
 const GUILD = 'GT';
 const queue = new Queue(`ticketTest${Date.now()}`, redisURL);
 
-// A server whose channels can be created, fetched and deleted. Channel IDs
-// are unique across worlds, like Discord's.
+
+
 let worlds = 0;
 const makeWorld = ({ failCreate = false } = {}) => {
 	const prefix = `W${++worlds}CH`;
@@ -229,7 +229,7 @@ describe('tickets', () => {
 		assert.equal(world.channels.has(ticket.channelID), false);
 		assert.equal(await T.processTicketJob(world.client, job.data), false, 'already gone is fine');
 
-		// closed tickets don't count towards the one-open-ticket limit
+		
 		assert.match(lastText(await click(world, 'ticket-open', fakeMember('U5'))), /Your ticket is open/);
 	});
 

@@ -35,15 +35,15 @@ async function requestDeletion(interaction) {
 async function deleteProfile({ accountID, discordID, guildID, characterName, confirmation }) {
 	if (!Number.isSafeInteger(accountID) || accountID <= 0 || confirmation !== 'DELETE') return { ok: false, reason: 'confirmation' };
 	return sequelize.transaction(async (transaction) => {
-		// Bind confirmation to this exact character, never a replacement created later.
+		
 		const player = await Player.findOne({
 			where: { accountID, discordID, guildID }, transaction, lock: transaction.LOCK.UPDATE,
 		});
 		if (!player) return { ok: false, reason: 'missing' };
 		if (player.playerName !== characterName) return { ok: false, reason: 'confirmation' };
 
-		// Outstanding payouts use Discord IDs rather than character IDs.
-		// Finish them before starting over so they cannot pay a replacement character.
+		
+		
 		const pendingBrawl = await Brawl.findOne({
 			where: { status: 'pending', [Op.or]: [{ challengerId: discordID }, { acceptorId: discordID }] }, transaction,
 		});

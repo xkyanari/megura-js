@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	// Rival monsters a faction's members defeated in a server in one week.
+	
 	const FactionScore = sequelize.define(
 		'FactionScore',
 		{
@@ -12,12 +12,12 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.STRING,
 				allowNull: false,
 			},
-			// 'Margaretha' or 'Cerberon'
+			
 			faction: {
 				type: DataTypes.STRING(32),
 				allowNull: false,
 			},
-			// 'w:2026-W41' (UTC)
+			
 			weekKey: {
 				type: DataTypes.STRING(16),
 				allowNull: false,

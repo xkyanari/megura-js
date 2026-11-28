@@ -1,20 +1,4 @@
-/**
- * Brings an existing database in line with the October 2026 gameplay changes:
- *
- * 1. Adds Player.dailyStreak and Player.lastDailyAt (daily streaks).
- * 2. Adds global shop items from assets/item_db.json that the Shop table is
- *    missing (the new potions), without touching existing rows.
- * 3. Unequips what the new equipment rules no longer allow, giving the stats
- *    back: equipped consumables, extra copies of one item, and items over a
- *    category's slot limit (the highest-level ones stay on).
- *
- * Run once, with the bot stopped, after backing up the database:
- *   mysqldump -u <user> -p <database> Player Item Shop > gameplay-backup.sql
- *   node scripts/migrations/2026-10-gameplay.js --dry-run   # shows what would change
- *   node scripts/migrations/2026-10-gameplay.js
- *
- * Safe to run again: each step skips what is already done.
- */
+
 
 const { Op, DataTypes } = require('sequelize');
 const { sequelize, Item, Shop } = require('../../src/db');
@@ -44,7 +28,7 @@ const addMissingShopItems = async (log, dryRun) => {
 	}
 };
 
-// What each player must take off: [{ accountID, item_ID, itemName, amount }].
+
 const planUnequips = async () => {
 	const equipped = await Item.findAll({ where: { equippedAmount: { [Op.gt]: 0 } } });
 	const shop = new Map((await Shop.findAll({ where: { guildID: null } })).map((s) => [s.itemName, s]));
@@ -52,7 +36,7 @@ const planUnequips = async () => {
 	const byPlayer = new Map();
 	for (const item of equipped) {
 		const shopItem = shop.get(item.itemName);
-		// not a shop item: nothing to give back
+		
 		if (!shopItem) continue;
 		if (!byPlayer.has(item.accountID)) byPlayer.set(item.accountID, []);
 		byPlayer.get(item.accountID).push({ item, shopItem });

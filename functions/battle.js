@@ -1,12 +1,12 @@
 const { gameEmbed, formatNumber, progressBar } = require('./embedStyle');
 const { attackMultiplier, getCriticalHitRate } = require('../src/vars');
 
-// A battle where neither side can hurt the other would never end.
+
 const MAX_ROUNDS = 50;
-// How many of the latest log lines the battle embed shows.
+
 const MAX_LOG_LINES = 8;
 const TURN_DELAY = 1500;
-// Consumables are used when health drops below this share, at most MAX_CONSUMABLES times a battle.
+
 const CONSUMABLE_THRESHOLD = 0.35;
 const MAX_CONSUMABLES = 2;
 
@@ -39,7 +39,7 @@ const battleEmbed = (a, b, logs, { title = 'Battle', thumbnail } = {}) => {
 	return embed;
 };
 
-// The first time, posts the battle in the channel; after that, edits that message.
+
 const channelRenderer = (interaction) => {
 	let message;
 	return async (embed) => {
@@ -65,11 +65,7 @@ const strike = (attacker, defender, logs) => {
 	logs.push(`\`${attacker.playerName}\` hits \`${defender.playerName}\` for ${Math.round(finalDamage)}${isCriticalHit ? ' (critical hit!)' : ''}.`);
 };
 
-/**
- * Uses one of the fighter's consumables if their health is low. Each consumable
- * is { itemName, totalHealth, totalAttack, totalDefense, consume }, where
- * consume() takes one from the inventory and resolves false if none is left.
- */
+
 const useConsumable = async (fighter, consumables, state, logs) => {
 	if (state.used >= MAX_CONSUMABLES || fighter.totalHealth <= 0) return;
 	if (fighter.totalHealth >= fighter.maxHealth * CONSUMABLE_THRESHOLD) return;
@@ -94,14 +90,7 @@ const useConsumable = async (fighter, consumables, state, logs) => {
 	}
 };
 
-/**
- * Fights player1 against player2, player1 striking first, and returns the
- * winner (player1 or player2 as passed in), or '' for a draw. The inputs are
- * not changed.
- *
- * options.render(embed) shows each turn (default: one message in the channel),
- * options.consumables are player1's (see useConsumable), options.delay waits between turns.
- */
+
 const simulateBattle = async (interaction, player1, player2, options = {}) => {
 	const {
 		render = channelRenderer(interaction),
@@ -135,7 +124,7 @@ const simulateBattle = async (interaction, player1, player2, options = {}) => {
 		await show();
 	}
 
-	// neither side is getting anywhere: call it a draw (no winner)
+	
 	logs.push('Both fighters are exhausted. The battle ends in a draw.');
 	await show();
 	return '';

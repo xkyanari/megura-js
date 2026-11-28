@@ -7,7 +7,7 @@ const redis = require('../redis');
 const handler = require('../events/InteractionCreate');
 const { resetDb, closeAll, recorder } = require('./helpers');
 
-// A slash-command interaction that records replies and enforces discord.js's reply rules.
+
 const commandInteraction = (command, { userId = 'U1', options, autocomplete = false } = {}) => {
 	const rec = recorder();
 	return {
@@ -41,7 +41,7 @@ const commandInteraction = (command, { userId = 'U1', options, autocomplete = fa
 	};
 };
 
-// Silences console.error for expected failures.
+
 const quietly = async (fn) => {
 	const original = console.error;
 	console.error = () => undefined;

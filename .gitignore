@@ -1,37 +1,37 @@
-# Node modules
+
 /node_modules
 
-# Logs
+
 /logs/*
 
-# Database backups made by scripts/update.sh
+
 /backups
 
-# Environment files
+
 .env
 
-# Redacted System
+
 /memoria
 
-# Database files
+
 *.sqlite
 *.db
 *.sql
-# ...except the one-off schema migrations, which ship with the code
+
 !scripts/migrations/*.sql
 *.rdb
 
-# Config files
+
 config.json
 pm2.config.js
 
-# Specific features
+
 /assets/features.json
 
-# Development containers
+
 /.devcontainer
 
-# Secrets and local exports
+
 .env.*
 !.env.example
 *.pem
@@ -43,14 +43,14 @@ pm2.config.js
 *.bundle
 /.repo-split/
 
-# Internal design, unreleased authored content and Premium development
+
 /docs/roadmap/
 /docs/storyboard/
 /assets/story/
 /chapters/
 /private/
 
-# Paid implementations belong only in private development
+
 /docs/internal/
 /commands/slash-commands/analytics.js
 /commands/slash-commands/arena.js

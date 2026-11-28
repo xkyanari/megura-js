@@ -93,7 +93,7 @@ const runCommand = async (client, subcommand, { group = null, strings = {}, inte
 	return interaction;
 };
 
-// The answers a member typed, keyed by question label.
+
 const answersFrom = (fields, byLabel) => ({
 	getTextInputValue: (customId) => {
 		const field = fields.find((f) => `f${f.id}` === customId);

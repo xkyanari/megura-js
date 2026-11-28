@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	// Points one player scored for their faction in a server in one week.
+	
 	const FactionContribution = sequelize.define(
 		'FactionContribution',
 		{
@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.INTEGER,
 				allowNull: false,
 			},
-			// 'Margaretha' or 'Cerberon': kept per row, since a player can switch sides mid-week
+			
 			faction: {
 				type: DataTypes.STRING(32),
 				allowNull: false,

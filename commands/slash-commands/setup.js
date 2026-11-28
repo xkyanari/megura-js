@@ -14,7 +14,7 @@ const { logSetupChange, readRecentLogs } = require('../../functions/logs');
 const roleChange = (name, role) => ({ name, value: roleMention(role.id), text: `@${role.name ?? role.id} (${role.id})` });
 const channelChange = (name, channel) => ({ name, value: channelMention(channel.id), text: `#${channel.name ?? channel.id} (${channel.id})` });
 
-// Turns '<2026-10-09T05:00:00.000Z> : text' into '<t:unix:f> text' for Discord.
+
 const formatLogEntry = (entry) => {
 	const match = entry.match(/^<([^>]+)> : (.*)$/);
 	const time = match && Date.parse(match[1]);
@@ -142,7 +142,7 @@ module.exports = {
 
 				await interaction.deferReply({ flags: 64 });
 
-				// logged first: the reset below also clears the logs channel
+				
 				await logSetupChange(interaction, 'reset all server configuration');
 
 				await guildCheck.update({

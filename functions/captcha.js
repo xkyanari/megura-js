@@ -11,12 +11,12 @@ const { uploadImage, deleteImage } = require('./upload');
 const redis = require('../redis');
 
 const CAPTCHA_SECONDS = 180;
-// Uploaded captcha images, scored by when they expire, so abandoned ones get deleted.
+
 const IMAGES_KEY = 'captcha:images';
 
 const trackImage = (flag) => redis.zadd(IMAGES_KEY, Date.now() + CAPTCHA_SECONDS * 1000, flag);
 
-// Deletes images whose captcha expired unanswered. Runs whenever a new captcha is made.
+
 const sweepExpiredImages = async (now = Date.now()) => {
 	const expired = await redis.zrangebyscore(IMAGES_KEY, 0, now);
 	if (!expired.length) return 0;
@@ -25,7 +25,7 @@ const sweepExpiredImages = async (now = Date.now()) => {
 	return expired.length;
 };
 
-// Deletes an image now (answered or failed) and stops tracking it.
+
 const discardImage = async (flag) => {
 	if (!flag) return;
 	await redis.zrem(IMAGES_KEY, flag);
@@ -52,7 +52,7 @@ const showCaptcha = async (interaction) => {
 		});
 	}
 
-	// generating and uploading the image can take longer than Discord's 3 seconds
+	
 	await interaction.deferReply({ flags: 64 });
 	await sweepExpiredImages().catch((error) => console.error('Could not clean up captcha images:', error));
 

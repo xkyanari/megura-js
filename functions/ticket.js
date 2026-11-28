@@ -13,16 +13,9 @@ const { UniqueConstraintError } = require('sequelize');
 const { sequelize, Ticket, TicketConfig } = require('../src/db');
 const sendLogs = require('./logs');
 
-/**
- * Support tickets: a member clicks "Open ticket" and gets a private channel
- * that only they, the staff role and server admins can see. Either side
- * closes it with the Close button; the channel is deleted shortly after.
- *
- * One open ticket per member, enforced by a unique index (see models/ticket.js).
- * Closing locks the row, so it happens once however many people click Close.
- */
 
-// How long a closed ticket's channel stays before it is deleted.
+
+
 const DELETE_DELAY = 10 * 1000;
 
 const MEMBER_PERMISSIONS = [
@@ -66,7 +59,7 @@ const channelExists = async (client, channelId) =>
 
 const findOpenTicket = (guildID, openerID) => Ticket.findOne({ where: { guildID, openerID, status: 'open' } });
 
-// Closes a ticket. Returns the ticket, or null if it was already closed.
+
 const closeTicket = (id, closedBy) => sequelize.transaction(async (transaction) => {
 	const ticket = await Ticket.findByPk(id, { transaction, lock: transaction.LOCK.UPDATE });
 	if (!ticket || ticket.status !== 'open') return null;
@@ -81,11 +74,7 @@ const logTicket = (client, guildId, title, text, entry) => sendLogs(
 	entry,
 );
 
-/**
- * Opens a ticket for the member who clicked. Returns { ok: true, ticket, channel }
- * or { ok: false, reason, channelId? } with reason 'not set up', 'staff role missing'
- * or 'already open' (with the existing ticket's channel).
- */
+
 const openTicket = async (interaction) => {
 	const { guild, client, user } = interaction;
 	const config = await TicketConfig.findByPk(guild.id);
@@ -99,7 +88,7 @@ const openTicket = async (interaction) => {
 		if (await channelExists(client, existing.channelID)) {
 			return { ok: false, reason: 'already open', channelId: existing.channelID };
 		}
-		// someone deleted the channel by hand: free the member up
+		
 		await closeTicket(existing.id, null);
 	}
 
@@ -124,7 +113,7 @@ const openTicket = async (interaction) => {
 		});
 	}
 	catch (error) {
-		// no channel, no ticket: let them try again once the problem is fixed
+		
 		await ticket.destroy();
 		throw error;
 	}
@@ -148,7 +137,7 @@ const openTicket = async (interaction) => {
 	return { ok: true, ticket, channel };
 };
 
-// The opener, the staff role, and anyone who can manage channels may close a ticket.
+
 const canClose = (member, ticket, config) => member.id === ticket.openerID
 	|| (config && member.roles.cache.has(config.staffRoleID))
 	|| member.permissions.has(PermissionFlagsBits.ManageChannels);
@@ -165,7 +154,7 @@ const scheduleDelete = async (client, ticket) => {
 	}
 };
 
-// Runs a job queued on client.ticketQueue (see events/ClientReady.js).
+
 const processTicketJob = async (client, { channelId }) => {
 	const channel = await client.channels.fetch(channelId).catch(() => null);
 	if (!channel) return false;
@@ -173,11 +162,7 @@ const processTicketJob = async (client, { channelId }) => {
 	return true;
 };
 
-/**
- * Closes the ticket `id` for the member in `interaction`. Returns
- * { ok: true, ticket } or { ok: false, reason } with reason 'not found',
- * 'not allowed' or 'already closed'.
- */
+
 const closeTicketFor = async (interaction, id) => {
 	const { guild, member, user, client } = interaction;
 	const ticket = await Ticket.findOne({ where: { id, guildID: guild.id } });

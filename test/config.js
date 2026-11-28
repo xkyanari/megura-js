@@ -1,7 +1,4 @@
-/**
- * Config used in place of config.json while tests run (see setup.js).
- * Point it at a throwaway MySQL database: every test file drops and recreates all tables.
- */
+
 
 const env = process.env;
 
@@ -27,6 +24,6 @@ module.exports = {
 	dblApiKey: '',
 	dblWebhookSecret: 'test',
 	topWebhookSecret: 'test',
-	// test files that need test-mode behaviour flip this before loading src/vars
+	
 	testMode: false,
 };

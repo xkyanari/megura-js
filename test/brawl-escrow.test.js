@@ -1,4 +1,4 @@
-// Live behaviour: IURA stakes leave the players' wallets until the brawl settles.
+
 require('./config').testMode = false;
 
 const { test } = require('node:test');
@@ -25,7 +25,7 @@ test('an acceptor without enough IURA is refused and nothing moves', async () =>
 
 test('a brawl opened in ores before the switch is still refunded and paid in ores', async () => {
 	const ores = async (id) => (await Player.findOne({ where: { discordID: id, guildID: G } })).oresEarned;
-	// C staked 10 ores before the switch: the stake sits in the guild wallet
+	
 	await Player.decrement({ oresEarned: 10 }, { where: { discordID: 'C', guildID: G } });
 	await Guild.increment({ walletAmount: 10 }, { where: { guildID: G } });
 	await Brawl.create({ listingId: 'old1', challengerId: 'C', wager: 10, currency: 'ores', status: 'pending' });
@@ -45,7 +45,7 @@ test('the migration marks existing brawls as ores and new ones default to IURA',
 	const { migrate } = require('../scripts/migrations/2026-10-brawl-iura');
 	const { sequelize } = require('../src/db');
 	await sequelize.query('DELETE FROM `_migrations` WHERE `name` = \'2026-10-brawl-iura\'').catch(() => undefined);
-	// a database from before the switch has no currency column
+	
 	await sequelize.getQueryInterface().removeColumn('Brawl', 'currency');
 
 	await migrate({ log: () => undefined });

@@ -45,7 +45,7 @@ module.exports = {
 		else content = `😔 The upgrade failed (${percent(result.chance)} chance). **${result.itemName}** stays at **+${result.to}**${result.warded ? ': the Ward Stone held' : ''}. ${paid}`;
 		await interaction.reply({ content, flags: 64 });
 	},
-	// what the player can upgrade, with the next step's cost and odds
+	
 	async autocomplete(interaction) {
 		const focused = interaction.options.getFocused().toLowerCase();
 		const player = await Player.findOne({ where: { discordID: interaction.user.id, guildID: interaction.guildId } });

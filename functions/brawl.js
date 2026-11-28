@@ -153,7 +153,7 @@ const simulateBrawl = async (interaction, channel, player1, player2) => {
 			winner = player2;
 		}
 
-		// pay out before anything else can fail
+		
 		await settleBrawl(listingId, interaction.guild.id, winner ?? null);
 
 		await brawlStatus(interaction.guild.id, player1, player2, 'Completed', player1Wins, player2Wins, listingId);
@@ -178,7 +178,7 @@ const simulateBrawl = async (interaction, channel, player1, player2) => {
 	}
 	catch (error) {
 		console.error(error);
-		// the brawl couldn't finish: refund both stakes (no-op if it was already settled)
+		
 		await settleBrawl(listingId, interaction.guild.id, null).catch(console.error);
 	}
 };

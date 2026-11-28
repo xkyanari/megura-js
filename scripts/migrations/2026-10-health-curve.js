@@ -1,15 +1,4 @@
-/**
- * Moves every player onto the new health curve (src/vars.js healthPerLevel):
- * each player's health goes up by the difference between the new and the old
- * curve at their level, so health from gear is kept.
- *
- * Run once, with the bot stopped, after backing up the database:
- *   mysqldump -u <user> -p <database> Player > health-backup.sql
- *   node scripts/migrations/2026-10-health-curve.js --dry-run   # shows what would change
- *   node scripts/migrations/2026-10-health-curve.js
- *
- * It records itself in the _migrations table, so running it again does nothing.
- */
+
 
 const { ensureTable, isApplied } = require('../migrate');
 const { sequelize, Player } = require('../../src/db');
@@ -18,7 +7,7 @@ const { healthPerLevel, legacyHealthPerLevel } = require('../../src/vars');
 const NAME = '2026-10-health-curve';
 
 const migrate = async ({ dryRun = false, log = console.log } = {}) => {
-	// reads only, so a dry run changes nothing
+	
 	if (await isApplied(sequelize, NAME)) {
 		log(`${NAME} has already been applied.`);
 		return 0;

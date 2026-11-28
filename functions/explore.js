@@ -3,20 +3,14 @@ const { rollLoot } = require('./loot');
 const { rollMaterial } = require('./crafting');
 const LOCATIONS = require('../assets/locations.json');
 
-/**
- * Exploration mode. Eldelvain's locations (assets/locations.json) open up as
- * players level. Each player is in one location at a time: /attack draws its
- * monsters from there, with the location's reward bonus, and /explore search
- * turns up an event there. The first visit to a location pays a discovery
- * bonus. Players who never travel start at the first location.
- */
+
 
 const START = LOCATIONS[0].name;
 const DISCOVERY_IURA_PER_LEVEL = 25;
 const FIND_IURA_PER_LEVEL = 10;
 const SEARCH_COOLDOWN = 30 * 60 * 1000;
 
-// what a search can turn up, with how often
+
 const EVENTS = [
 	{ type: 'item', weight: 25 },
 	{ type: 'iura', weight: 20 },
@@ -41,10 +35,10 @@ const unlockedFor = (level) => LOCATIONS.filter((location) => location.unlockLev
 
 const nextUnlock = (level) => LOCATIONS.find((location) => location.unlockLevel > level) ?? null;
 
-// The player's exploration row, as it is (null if they have never explored).
+
 const explorationOf = (accountID, options) => Exploration.findByPk(accountID, options);
 
-// The location the player is exploring, or null if they have never explored.
+
 const currentLocation = async (accountID) => {
 	const row = await explorationOf(accountID);
 	return row ? locationNamed(row.location) : null;
@@ -59,11 +53,7 @@ const pick = (entries, random) => {
 	return entries[entries.length - 1];
 };
 
-/**
- * Moves the player to a location they have unlocked. The first visit pays a
- * discovery bonus. Returns { ok: true, location, discovered, bonus } or
- * { ok: false, reason } with reason 'unknown', 'locked' or 'here'.
- */
+
 const travel = (accountID, name) => sequelize.transaction(async (transaction) => {
 	const location = locationNamed(name);
 	if (!location) return { ok: false, reason: 'unknown' };
@@ -92,7 +82,7 @@ const travel = (accountID, name) => sequelize.transaction(async (transaction) =>
 	return { ok: true, location, discovered, bonus };
 });
 
-// A random monster from the location (any monster if it has none).
+
 const monsterAt = async (location) => {
 	const where = location ? { location: location.name } : {};
 	const [monster] = await Monster.findAll({ where, order: sequelize.random(), limit: 1 });
@@ -100,11 +90,7 @@ const monsterAt = async (location) => {
 	return monsterAt(null);
 };
 
-/**
- * Searches the player's current location. Returns { location, type, ... }:
- * 'item' (with item), 'iura' (with amount), 'material' (with item and amount), 'lore' (with text), 'ambush'
- * (the caller starts the fight) or 'nothing'. The cooldown is the caller's.
- */
+
 const search = async (player, { random = Math.random } = {}) => {
 	const [row] = await Exploration.findOrCreate({
 		where: { accountID: player.accountID },
@@ -127,7 +113,7 @@ const search = async (player, { random = Math.random } = {}) => {
 		return { location, type, amount };
 	}
 	if (type === 'material') {
-		// 1–3 materials of the tier the location opens at
+		
 		const found = await rollMaterial(player, { level: location.unlockLevel, count: 1 + Math.floor(random() * 3), guaranteed: true, random });
 		return { location, type, ...found };
 	}

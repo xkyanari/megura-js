@@ -5,7 +5,7 @@ module.exports = {
 		.setName('vote')
 		.setDescription('Support Dahlia!'),
 	cooldown: 3000,
-	// works in DMs too (everything else is server-only)
+	
 	dm: true,
 	async execute(interaction) {
 

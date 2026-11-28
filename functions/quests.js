@@ -3,13 +3,7 @@ const { sequelize, Player, Guild, QuestProgress, moveIura } = require('../src/db
 const { dayKey, weekKey } = require('./period');
 const { playerFaction } = require('./factions');
 
-/**
- * Daily and weekly quest objectives. Every player gets DAILY_COUNT objectives
- * a day and WEEKLY_COUNT a week (UTC), picked from the pools below in an order
- * fixed by their account and the period, so they don't change on a whim.
- * Progress comes from what they do (recordProgress), and an objective pays
- * its reward, scaled by level, the moment it is completed.
- */
+
 
 const OBJECTIVES = {
 	monsterWins: { event: 'monsterWin', text: (n) => `Win ${n} monster fight${n === 1 ? '' : 's'}` },
@@ -19,7 +13,7 @@ const OBJECTIVES = {
 	searches: { event: 'search', text: (n) => `Search ${n} time${n === 1 ? '' : 's'} with /explore` },
 };
 
-// reward IURA and EXP are per player level
+
 const DAILY_POOL = [
 	{ objective: 'monsterWins', target: 3, iura: 30, exp: 100 },
 	{ objective: 'rivalKills', target: 2, iura: 40, exp: 120 },
@@ -42,7 +36,7 @@ const pickFor = (pool, count, accountID, periodKey, hasFaction) => pool
 	.sort((a, b) => rank(`${accountID}:${periodKey}`, a.objective) - rank(`${accountID}:${periodKey}`, b.objective))
 	.slice(0, count);
 
-// The player's objectives right now: [{ period, periodKey, objective, target, iura, exp, text }].
+
 const questsFor = (accountID, { hasFaction = false, now = Date.now() } = {}) => {
 	const periods = [
 		{ period: 'daily', periodKey: dayKey(now), pool: DAILY_POOL, count: DAILY_COUNT },
@@ -57,18 +51,13 @@ const questsFor = (accountID, { hasFaction = false, now = Date.now() } = {}) => 
 		})));
 };
 
-// Whether the player has a faction (faction objectives are only for them).
+
 const hasFactionFor = async (player, transaction) =>
 	Boolean(playerFaction(player, await Guild.findOne({ where: { guildID: player.guildID }, transaction })));
 
 const rewardFor = (quest, level) => ({ iura: quest.iura * Math.max(level, 1), exp: quest.exp * Math.max(level, 1) });
 
-/**
- * The player's objectives for the current day and week, each with its
- * progress row. The set is picked once per period and saved (one
- * QuestProgress row per objective), so joining or leaving a faction later in
- * the period doesn't swap quests or open extra ones.
- */
+
 const assignedQuests = async (player, now, transaction) => {
 	let hasFaction;
 	const periods = questsFor(player.accountID, { now, hasFaction: true })
@@ -88,7 +77,7 @@ const assignedQuests = async (player, now, transaction) => {
 		}
 		for (const row of rows) {
 			const quest = pool.find((entry) => entry.objective === row.objective);
-			// an objective since removed from the pool
+			
 			if (!quest) continue;
 			quests.push({ ...quest, period, periodKey, text: OBJECTIVES[quest.objective].text(quest.target), row });
 		}
@@ -96,11 +85,7 @@ const assignedQuests = async (player, now, transaction) => {
 	return quests;
 };
 
-/**
- * Counts `amount` of `event` ('monsterWin', 'rivalKill', 'loot', 'duelWin' or 'search')
- * toward the player's objectives, and pays any it completes.
- * Returns the completed quests with their rewards: [{ text, iura, exp }].
- */
+
 const recordProgress = (accountID, event, { amount = 1, now = Date.now() } = {}) => {
 	if (amount < 1) return Promise.resolve([]);
 
@@ -128,7 +113,7 @@ const recordProgress = (accountID, event, { amount = 1, now = Date.now() } = {})
 	});
 };
 
-// The player's objectives with their progress, for /quests.
+
 const questBoard = async (player, { now = Date.now() } = {}) =>
 	(await assignedQuests(player, now)).map(({ row, ...quest }) => ({
 		...quest,
@@ -137,7 +122,7 @@ const questBoard = async (player, { now = Date.now() } = {}) =>
 		completed: row.completed,
 	}));
 
-// One line per completed quest, for result messages.
+
 const completedLines = (completed) =>
 	completed.map((quest) => `📜 Quest complete: **${quest.text}** (+${quest.iura} IURA, +${quest.exp} EXP)`);
 

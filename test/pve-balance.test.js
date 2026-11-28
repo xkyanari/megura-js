@@ -4,7 +4,7 @@ const { monsterStats, attackPerLevel, defensePerLevel, healthPerLevel } = requir
 const { simulateBattle } = require('../functions/battle');
 const mobs = require('../assets/mob_db.json');
 
-// Plays FIGHTS_PER_MOB fights against every monster in mob_db.json, instantly.
+
 const FIGHTS_PER_MOB = 30;
 const noWait = async () => undefined;
 const winRate = async (level, attackBonus = 0) => {

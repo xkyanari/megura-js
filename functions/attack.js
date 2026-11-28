@@ -76,7 +76,7 @@ const resultButtons = () => new ActionRowBuilder().addComponents(
 		.setStyle(ButtonStyle.Primary),
 );
 
-// The whole fight happens in the command's own reply, edited turn by turn.
+
 const executeAttack = async (interaction, { delay, ambush = false } = {}) => {
 	const { member, guild } = interaction;
 
@@ -90,7 +90,7 @@ const executeAttack = async (interaction, { delay, ambush = false } = {}) => {
 		throw new Error('profile not found');
 	}
 
-	// monsters come from where the player is exploring (anywhere, if they never have)
+	
 	const location = await currentLocation(player.accountID);
 	const monster = await monsterAt(location);
 	if (!monster) {
@@ -105,12 +105,12 @@ const executeAttack = async (interaction, { delay, ambush = false } = {}) => {
 		playerName: player.playerName,
 		level: player.level,
 		totalHealth: player.totalHealth,
-		// fighting the rival faction's monsters hits harder
+		
 		totalAttack: rival ? Math.round(player.totalAttack * (1 + RIVAL_DAMAGE_BONUS)) : player.totalAttack,
 		totalDefense: player.totalDefense,
 	};
 	const monsterObj = { playerName: monster.monsterName, ...monsterStats(monster, player.level) };
-	// deeper locations pay more
+	
 	if (location?.rewardBonus) {
 		monsterObj.iuraDropped = Math.round(monsterObj.iuraDropped * (1 + location.rewardBonus));
 		monsterObj.expDropped = Math.round(monsterObj.expDropped * (1 + location.rewardBonus));
@@ -178,7 +178,7 @@ const executeAttack = async (interaction, { delay, ambush = false } = {}) => {
 		components: [resultButtons()],
 	});
 
-	// check the EXP as it is now, after this battle's reward
+	
 	await player.reload();
 	if (player.expGained >= expPoints(player.level)) {
 		const levelUp = await leveling(player.guildID, player.discordID);

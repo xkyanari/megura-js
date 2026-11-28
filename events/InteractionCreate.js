@@ -4,14 +4,12 @@ const { checkProfile } = require('../src/vars');
 const logger = require('../src/logger');
 const redis = require('../redis');
 
-/**
- * This event is fired when a user initiates slash commands.
- */
+
 
 const MAX_CONSECUTIVE_COMMANDS = 10;
 const TOLERANCE = 1000;
 
-// Replies, edits the deferred reply, or follows up, depending on what the interaction has already done.
+
 const safeReply = async (interaction, payload) => {
 	try {
 		if (interaction.deferred && !interaction.replied) {
@@ -53,7 +51,7 @@ const errorReply = (interaction, name, error) => {
 	return safeReply(interaction, { content: '', embeds: [embed] });
 };
 
-// Flags users whose last MAX_CONSECUTIVE_COMMANDS commands came at near-constant intervals.
+
 const isAutomated = async (counterKey) => {
 	const counter = (await redis.lrange(counterKey, 0, -1)).map(Number);
 	if (counter.length < MAX_CONSECUTIVE_COMMANDS) return false;
@@ -85,7 +83,7 @@ const handleCommand = async (interaction) => {
 		return interaction.reply({ content: UNAVAILABLE, flags: 64 });
 	}
 
-	// commands registered before DMs were turned off can still arrive from a DM
+	
 	if (!interaction.guildId && !command.dm) {
 		return interaction.reply({ content: 'Please use this command in a server.', flags: 64 });
 	}
@@ -121,14 +119,14 @@ const handleCommand = async (interaction) => {
 
 	logUsage(interaction, 'Command', command.data.name);
 
-	// set before running so the same command can't run twice at once
+	
 	await redis.set(cooldownKey, Date.now() + command.cooldown, 'PX', command.cooldown);
 
 	try {
 		await command.execute(interaction);
 	}
 	catch (error) {
-		// don't make users wait out a cooldown for a command that failed
+		
 		await redis.del(cooldownKey);
 		await errorReply(interaction, interaction.commandName, error);
 	}
@@ -142,7 +140,7 @@ const handleComponent = async (interaction, collection, kind) => {
 		return;
 	}
 
-	// e.g. an auction button still showing in a channel after auctions were switched off
+	
 	if (component.isEnabled && !component.isEnabled()) {
 		return interaction.reply({ content: UNAVAILABLE, flags: 64 });
 	}
@@ -187,7 +185,7 @@ const handleAutocomplete = async (interaction) => {
 		await command.autocomplete(interaction);
 	}
 	catch (error) {
-		// autocomplete interactions can't show an error message
+		
 		console.error(error);
 	}
 };
@@ -215,7 +213,7 @@ module.exports = {
 			}
 		}
 		catch (error) {
-			// e.g. Redis is down; never let this become an unhandled rejection
+			
 			console.error(error);
 		}
 	},

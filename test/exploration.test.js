@@ -16,7 +16,7 @@ const makePlayer = async (discordID, extra = {}) => {
 	return player;
 };
 const walletOf = async (player) => (await Iura.findByPk(player.accountID)).walletAmount;
-// a random() that returns these values in turn
+
 const sequence = (...values) => {
 	let i = 0;
 	return () => values[Math.min(i++, values.length - 1)];
@@ -59,7 +59,7 @@ describe('travel', () => {
 });
 
 describe('search', () => {
-	// EVENTS weights are item 25, iura 20, material 20, lore 15, ambush 15, nothing 5 (of 100)
+	
 	test('each kind of find', async () => {
 		const player = await makePlayer('S1', { level: 4 });
 		const item = await E.search(player, { random: sequence(0.1, 0, 0) });
@@ -70,7 +70,7 @@ describe('search', () => {
 		assert.deepEqual([iura.type, iura.amount], ['iura', 10 * 4]);
 		assert.equal(await walletOf(player), 40);
 
-		// 0.55 picks a material; 0.9 gives three; 0.5 picks the tier's hide
+		
 		const material = await E.search(player, { random: sequence(0.55, 0.9, 0.5) });
 		assert.deepEqual([material.type, material.item, material.amount], ['material', 'Rough Hide', 3]);
 		assert.equal((await Item.findOne({ where: { accountID: player.accountID, itemName: 'Rough Hide' } })).quantity, 3);
@@ -83,7 +83,7 @@ describe('search', () => {
 
 	test('an item find always gives an item, whatever the monster drop chance would say', async () => {
 		const player = await makePlayer('S3');
-		// 0.1 picks the item event; 0.9 would miss a 30% drop roll if one were made
+		
 		for (let i = 0; i < 5; i++) {
 			const found = await E.search(player, { random: sequence(0.1, 0.9, 0.9) });
 			assert.equal(found.type, 'item');
@@ -113,7 +113,7 @@ describe('/attack while exploring', () => {
 		}, { delay: noWait, ambush: true });
 
 		const embed = rec.calls.at(-1)[1].embeds[0].data;
-		// Volcanic Golem is the only monster at Traveler's Rest
+		
 		assert.match(embed.title, /^⚠️ Ambush! A Volcanic Golem attacks!.*· Traveler's Rest$/);
 		const golem = mobs.find((mob) => mob.monsterName === 'Volcanic Golem');
 		const bonus = E.locationNamed('Traveler\'s Rest').rewardBonus;

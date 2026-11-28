@@ -2,21 +2,21 @@ const { EmbedBuilder, WebhookClient, userMention } = require('discord.js');
 const { Guild } = require('../src/db');
 const { dahliaAvatar, dahliaName } = require('../src/vars');
 
-// Errors (e.g. missing Manage Webhooks) propagate so the command's caller,
-// and the global interaction handler, can tell the admin what went wrong.
+
+
 const changeChannel = async (interaction, guildID, channelID, fieldsToUpdate) => {
 	const channel = interaction.client.channels.cache.get(channelID)
 		?? await interaction.client.channels.fetch(channelID);
 
-	// Fetch all existing webhooks in the channel
+	
 	const existingWebhooks = await channel.fetchWebhooks();
 
-	// Delete all existing webhooks
+	
 	for (const [, webhook] of existingWebhooks) {
 		await webhook.delete();
 	}
 
-	// Create a new webhook
+	
 	const webhook = await channel.createWebhook({
 		name: fieldsToUpdate.webhookName,
 		avatar: dahliaAvatar,
@@ -44,7 +44,7 @@ const brawlStatus = async (guildID, challengerId, acceptorId, status, challenger
 
 		const webhookClient = new WebhookClient({ id: guild.brawlwebhookId, token: guild.brawlwebhookToken });
 
-		// Convert scores to emoji strings
+		
 		const scoreEmojis = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
 		const challengerEmojiScore = scoreEmojis[challengerScore];
 		const acceptorEmojiScore = scoreEmojis[acceptorScore];

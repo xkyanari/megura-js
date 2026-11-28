@@ -1,5 +1,5 @@
-// Commands used to catch their own errors and only log them, leaving the user with no reply.
-// Errors now reach events/InteractionCreate.js, which always answers.
+
+
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert');
 const { Collection } = require('discord.js');
@@ -79,7 +79,7 @@ test('a command that fails mid-way answers with the error embed and clears its c
 	await Iura.create({ accountID: player.accountID, walletAmount: 0 });
 	const interaction = commandInteraction(daily, { userId: 'D1' });
 
-	// no quests in the table, so /daily fails while building its embed
+	
 	await quietly(() => handler.execute(interaction));
 
 	assert.match(lastText(interaction), /Error executing `daily`/);

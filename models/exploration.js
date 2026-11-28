@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	// Where a player is exploring, and every location they have found.
+	
 	const Exploration = sequelize.define(
 		'Exploration',
 		{
