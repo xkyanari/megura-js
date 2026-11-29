@@ -4,7 +4,6 @@ const { dayKey, weekKey } = require('./period');
 const { playerFaction } = require('./factions');
 
 
-
 const OBJECTIVES = {
 	monsterWins: { event: 'monsterWin', text: (n) => `Win ${n} monster fight${n === 1 ? '' : 's'}` },
 	rivalKills: { event: 'rivalKill', text: (n) => `Defeat ${n} monster${n === 1 ? '' : 's'} of the rival faction`, needsFaction: true },
@@ -77,7 +76,7 @@ const assignedQuests = async (player, now, transaction) => {
 		}
 		for (const row of rows) {
 			const quest = pool.find((entry) => entry.objective === row.objective);
-			
+
 			if (!quest) continue;
 			quests.push({ ...quest, period, periodKey, text: OBJECTIVES[quest.objective].text(quest.target), row });
 		}

@@ -51,9 +51,9 @@ describe('data', () => {
 
 	test('materials follow item level and slot', () => {
 		assert.equal(C.materialFor(shopItem('sword')), 'Iron Shard');
-		assert.equal(C.materialFor(shopItem('cloak')), 'Spirit Silk'); 
-		assert.equal(C.materialFor(shopItem('kukri')), 'Mythril Chunk'); 
-		assert.equal(C.materialFor(shopItem('tooth')), 'Phoenix Down'); 
+		assert.equal(C.materialFor(shopItem('cloak')), 'Spirit Silk');
+		assert.equal(C.materialFor(shopItem('kukri')), 'Mythril Chunk');
+		assert.equal(C.materialFor(shopItem('tooth')), 'Phoenix Down');
 	});
 });
 
@@ -73,7 +73,7 @@ describe('upgrades', () => {
 		await player.reload();
 		assert.equal(player.totalAttack, 1000 + statsFor(shopItem('sword'), 1).totalAttack);
 
-		
+
 		assert.equal((await changeEquipment(player.accountID, 'sword', 1, false)).ok, true);
 		await player.reload();
 		assert.equal(player.totalAttack, 1000);
@@ -170,7 +170,7 @@ describe('crafting', () => {
 describe('salvage', () => {
 	test('gives tier materials and dust per copy, plus the upgrade on the last copy', async () => {
 		const player = await makePlayer('S1');
-		
+
 		await Item.create({ accountID: player.accountID, itemName: shopItem('cross').itemName, quantity: 2, upgradeLevel: 3 });
 		const result = await C.salvageItem(player.accountID, 'cross', 2);
 		assert.deepEqual(result.gained, [{ item: 'Phoenix Down', amount: 5 + 5 + 3 }, { item: 'Arcane Dust', amount: 2 }]);

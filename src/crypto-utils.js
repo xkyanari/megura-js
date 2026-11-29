@@ -13,8 +13,8 @@ function encrypt(text) {
 
 function decrypt(text) {
 	const textParts = text.split(':');
-	const iv = Buffer.from(textParts.shift(), 'hex'); 
-	const encryptedText = Buffer.from(textParts.join(':'), 'hex'); 
+	const iv = Buffer.from(textParts.shift(), 'hex');
+	const encryptedText = Buffer.from(textParts.join(':'), 'hex');
 	const decipher = crypto.createDecipheriv('aes-256-cbc', Buffer.from(ENCRYPTION_KEY, 'hex'), iv);
 	const decrypted = Buffer.concat([decipher.update(encryptedText), decipher.final()]);
 	return decrypted.toString();

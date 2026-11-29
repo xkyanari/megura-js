@@ -2,7 +2,6 @@ const fs = require('node:fs');
 const { Status } = require('discord.js');
 
 
-
 const HEALTH_FILE = process.env.HEALTH_FILE || '/tmp/megura-alive';
 const INTERVAL_MS = 30 * 1000;
 

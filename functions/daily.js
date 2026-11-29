@@ -1,7 +1,6 @@
 const { sequelize, Player, moveIura } = require('../src/db');
 
 
-
 const STREAK_WINDOW = 48 * 60 * 60 * 1000;
 const STREAK_BONUS = 0.1;
 const MAX_STREAK_BONUS_DAYS = 6;

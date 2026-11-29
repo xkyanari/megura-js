@@ -124,7 +124,7 @@ const simulateBattle = async (interaction, player1, player2, options = {}) => {
 		await show();
 	}
 
-	
+
 	logs.push('Both fighters are exhausted. The battle ends in a draw.');
 	await show();
 	return '';

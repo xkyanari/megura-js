@@ -6,7 +6,6 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 
-
 const ROOT = path.resolve(__dirname, '..');
 const WATCH = path.join(ROOT, 'scripts', 'release-watch.sh');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'release-watch-'));
@@ -54,7 +53,7 @@ const watch = (args = [], env = {}) => {
 	});
 	const updates = read(UPDATE_LOG).trim().split('\n').filter(Boolean);
 	const posts = read(WEBHOOK_LOG).split('\n').filter(Boolean).map((line) => JSON.parse(line));
-	
+
 	return { ...result, output: result.stdout + result.stderr, updates, posts, webhook: posts.map((p) => p.content).join('\n') };
 };
 const state = () => read(path.join(STATE_DIR, 'watch.state'));
@@ -62,7 +61,7 @@ const state = () => read(path.join(STATE_DIR, 'watch.state'));
 before(() => {
 	fs.mkdirSync(STUBS);
 	fs.mkdirSync(FAKE);
-	
+
 	fs.writeFileSync(path.join(STUBS, 'curl'), `#!/usr/bin/env bash
 out=/dev/null; url=""
 while [ $# -gt 0 ]; do
@@ -126,7 +125,7 @@ describe('scripts/release-watch.sh', () => {
 
 	test('tests green: update.sh from the release\'s commit deploys exactly that commit, and it\'s announced', () => {
 		const sha = git(SEED, 'rev-parse', 'v1.0.0^{commit}');
-		
+
 		testRuns([['completed', 'failure', '2026-10-10T01:00:00Z'], ['completed', 'success', '2026-10-10T02:00:00Z'], ['completed', 'failure', '2026-10-10T03:00:00Z', 'Lint']]);
 		const run = watch();
 		assert.equal(run.status, 0, run.output);
@@ -135,7 +134,7 @@ describe('scripts/release-watch.sh', () => {
 		assert.match(state(), /^result=deployed$/m);
 		assert.match(run.webhook, /✅ \*\*v1\.0\.0\*\*/);
 		assert.ok(!run.webhook.includes('changes the watcher itself'), 'same watcher: no reinstall note');
-		
+
 		assert.deepEqual(run.posts[0].allowed_mentions, { parse: [] });
 	});
 
@@ -192,7 +191,7 @@ describe('scripts/release-watch.sh', () => {
 		assert.equal(run.updates.length, 1);
 		assert.match(state(), /^result=deployed$/m);
 
-		
+
 		run = watch(['--retry']);
 		assert.deepEqual(run.updates, []);
 	});
@@ -251,7 +250,7 @@ describe('scripts/release-watch.sh', () => {
 		assert.match(run.webhook, /ℹ️ \*\*v4\.1\.0\*\* .* is already included in the deployed version/);
 		assert.ok(!run.webhook.includes('✅'));
 
-		
+
 		run = watch(['--retry']);
 		assert.match(run.output, /already handled \(included\)/);
 		assert.deepEqual(run.updates, []);

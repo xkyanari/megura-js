@@ -5,7 +5,7 @@ module.exports = {
 		.setName('privacy')
 		.setDescription('Show how Dahlia uses Discord data.'),
 	cooldown: 3000,
-	
+
 	dm: true,
 	async execute(interaction) {
 		const embed = new EmbedBuilder()

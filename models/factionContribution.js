@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	
+
 	const FactionContribution = sequelize.define(
 		'FactionContribution',
 		{
@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.INTEGER,
 				allowNull: false,
 			},
-			
+
 			faction: {
 				type: DataTypes.STRING(32),
 				allowNull: false,

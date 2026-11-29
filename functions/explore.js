@@ -4,7 +4,6 @@ const { rollMaterial } = require('./crafting');
 const LOCATIONS = require('../assets/locations.json');
 
 
-
 const START = LOCATIONS[0].name;
 const DISCOVERY_IURA_PER_LEVEL = 25;
 const FIND_IURA_PER_LEVEL = 10;
@@ -113,7 +112,7 @@ const search = async (player, { random = Math.random } = {}) => {
 		return { location, type, amount };
 	}
 	if (type === 'material') {
-		
+
 		const found = await rollMaterial(player, { level: location.unlockLevel, count: 1 + Math.floor(random() * 3), guaranteed: true, random });
 		return { location, type, ...found };
 	}

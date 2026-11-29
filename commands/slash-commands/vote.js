@@ -5,7 +5,7 @@ module.exports = {
 		.setName('vote')
 		.setDescription('Support Dahlia!'),
 	cooldown: 3000,
-	
+
 	dm: true,
 	async execute(interaction) {
 

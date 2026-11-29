@@ -32,7 +32,7 @@ after(closeAll);
 describe('loot', () => {
 	test('a win drops from the monster\'s loot table, and only real shop items', async () => {
 		const player = await makePlayer('LOOT1');
-		
+
 		const name = await rollLoot(player, 'Beelzebub', { random: () => 0 });
 		assert.ok(['Healing Potion', 'Rotten Bandage', 'Simple Rock'].includes(name));
 		assert.equal(await quantityOf(player, name), 1);
@@ -62,7 +62,7 @@ describe('consumables', () => {
 		assert.ok(consumables.length >= 1);
 
 		const fighter = { playerName: 'P', level: 1, totalHealth: 1000, totalAttack: 1, totalDefense: 0 };
-		
+
 		const brute = { playerName: 'B', level: 0, totalHealth: 1000, totalAttack: 300 / 1.75, totalDefense: 1e9 };
 		const embeds = [];
 		const winner = await simulateBattle(null, fighter, brute, {
@@ -118,7 +118,7 @@ describe('migration', () => {
 
 		await migrate({ log: () => undefined });
 		await player.reload();
-		
+
 		assert.equal(player.totalAttack, 550);
 		assert.equal(player.totalDefense, 500);
 		assert.equal(player.totalHealth, 2000);
@@ -134,9 +134,9 @@ describe('migration', () => {
 describe('/attack', () => {
 	test('the whole fight is one reply, and a win pays out by level', async () => {
 		await Monster.create(mobs[0]);
-		
+
 		const player = await makePlayer('ATK1', { level: 3, totalAttack: 100000 });
-		
+
 		await QuestProgress.bulkCreate(questsFor(player.accountID, { hasFaction: true }).map((quest) => ({
 			accountID: player.accountID, periodKey: quest.periodKey, objective: quest.objective, progress: quest.target, completed: true,
 		})));

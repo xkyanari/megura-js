@@ -2,7 +2,7 @@ const { Monster, Shop, Quest, Player } = require('../src/db');
 
 module.exports = async () => {
 	try {
-		
+
 		const kyanari = await Player.create({
 			guildID: '1073827215957032960',
 			discordID: '119671611803697152',
@@ -12,21 +12,21 @@ module.exports = async () => {
 		await kyanari.createIura({ walletName: 'Kyanari', bankName: 'Kyanari' });
 		console.log('Player creation successful.');
 
-		
+
 		const quests = require('../assets/quest_db.json');
 		for (let quest = 0; quest < quests.length; quest++) {
 			Quest.create(quests[quest]);
 		}
 		console.log('Quest data import completed.');
 
-		
+
 		const monsters = require('../assets/mob_db.json');
 		for (let monster = 0; monster < monsters.length; monster++) {
 			Monster.create(monsters[monster]);
 		}
 		console.log('Monster data import completed.');
 
-		
+
 		const items = require('../assets/item_db.json');
 		for (let item = 0; item < items.length; item++) {
 			Shop.create(items[item]);

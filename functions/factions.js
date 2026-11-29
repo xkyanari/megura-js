@@ -4,7 +4,6 @@ const { wanderer } = require('../src/vars');
 const { weekKey, previousWeekKey } = require('./period');
 
 
-
 const FACTIONS = ['Margaretha', 'Cerberon'];
 const RIVAL_DAMAGE_BONUS = 0.15;
 

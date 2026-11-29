@@ -1,5 +1,3 @@
-
-
 const Module = require('node:module');
 const path = require('node:path');
 

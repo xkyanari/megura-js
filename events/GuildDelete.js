@@ -3,13 +3,12 @@ const sendLogs = require('../functions/logs');
 const { serverID } = require('../src/vars');
 
 
-
 module.exports = {
 	name: Events.GuildDelete,
 	async execute(guild) {
 		try {
-			
-			
+
+
 			const embed = new EmbedBuilder().setTitle('Guild Left.').setColor('Red')
 				.setDescription(`
 					> **Guild Name** : ${guild.name}

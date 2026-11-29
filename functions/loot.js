@@ -4,7 +4,6 @@ const lootTable = require('../assets/loot_db.json');
 const CRAFTED = new Set(require('../assets/recipes.json').map((recipe) => recipe.item_ID));
 
 
-
 const DROP_CHANCE = 0.3;
 const FALLBACK_CATEGORIES = ['miscellaneous', 'consumables'];
 
@@ -29,7 +28,7 @@ const dropPool = async (monsterName, level) => {
 	const items = await Shop.findAll({
 		where: { guildID: null, category: FALLBACK_CATEGORIES, level: { [Op.lte]: level } },
 	});
-	
+
 	return items.filter((item) => !CRAFTED.has(item.item_ID));
 };
 

@@ -198,7 +198,7 @@ module.exports = {
 			const channel = options.getChannel('channel') ?? interaction.channel;
 			await interaction.deferReply({ flags: 64 });
 
-			
+
 			const previous = await fetchPanelMessage(client, panel);
 			const message = await channel.send(panelMessage(panel, roles));
 			await previous?.delete().catch(() => null);

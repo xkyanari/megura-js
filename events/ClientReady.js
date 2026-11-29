@@ -21,7 +21,6 @@ catch (e) {
 }
 
 
-
 module.exports = {
 	name: Events.ClientReady,
 	once: true,
@@ -53,7 +52,7 @@ module.exports = {
 			await sequelize.sync(sync.default);
 		}
 		catch (error) {
-			
+
 			console.error('Could not connect to the database:', error);
 			process.exit(1);
 		}
@@ -63,7 +62,6 @@ module.exports = {
 		setInterval(cleanupOldLogs, 24 * 60 * 60 * 1000);
 
 
-		
 		const brawlQueue = new Queue('brawlQueue', redisURL);
 		client.brawlQueue = brawlQueue;
 
@@ -71,7 +69,7 @@ module.exports = {
 			const expired = await processBrawlJob(job.data);
 			const { channelId, messageId } = job.data;
 
-			
+
 			if (expired && channelId && messageId) {
 				const channel = await client.channels.fetch(channelId).catch(() => null);
 				await channel?.messages.delete(messageId).catch((err) => {
@@ -80,12 +78,12 @@ module.exports = {
 			}
 		});
 
-		
+
 		const ticketQueue = new Queue('ticketQueue', redisURL);
 		client.ticketQueue = ticketQueue;
 		ticketQueue.process((job) => processTicketJob(client, job.data));
 
-		
+
 		startHeartbeat(client);
 	},
 };

@@ -17,7 +17,7 @@ module.exports = {
 		const member = interaction.options.getUser('player');
 		const { guild } = interaction;
 
-		
+
 		const players = await Player.findAll({ where: { discordID: member.id, guildID: guild.id } });
 
 		if (players.length) {

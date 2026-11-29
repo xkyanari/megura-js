@@ -29,14 +29,14 @@ before(async () => {
 	await resetDb();
 	alice = await makePlayer('Alice', { level: 9, iuraEarned: 500 });
 	bob = await makePlayer('Bob', { level: 12, iuraEarned: 100 });
-	
+
 	other = await makePlayer('Alice', { level: 50 }, 'ELSEWHERE');
 
-	await done(alice, dayKey(NOW - 3 * DAY), 'monsterWin'); 
+	await done(alice, dayKey(NOW - 3 * DAY), 'monsterWin');
 	await done(alice, dayKey(NOW), 'monsterWin');
 	await done(alice, weekKey(NOW), 'explore');
-	await done(alice, dayKey(NOW), 'duel', false); 
-	await done(alice, dayKey(NOW - 4 * DAY), 'loot'); 
+	await done(alice, dayKey(NOW), 'duel', false);
+	await done(alice, dayKey(NOW - 4 * DAY), 'loot');
 	await done(alice, previousWeekKey(NOW), 'loot');
 	await done(bob, dayKey(NOW), 'monsterWin');
 	for (const key of ['d:a', 'd:b', 'd:c', 'd:d']) await done(other, key, 'x');
@@ -48,7 +48,7 @@ before(async () => {
 
 	for (let i = 0; i < 3; i++) await addFactionPoint(G, 'Cerberon', NOW, bob.accountID);
 	await addFactionPoint(G, 'Margaretha', NOW, alice.accountID);
-	await addFactionPoint(G, 'Margaretha', NOW - 7 * DAY, alice.accountID); 
+	await addFactionPoint(G, 'Margaretha', NOW - 7 * DAY, alice.accountID);
 	for (let i = 0; i < 5; i++) await addFactionPoint('ELSEWHERE', 'Margaretha', NOW, other.accountID);
 });
 after(closeAll);

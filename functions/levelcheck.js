@@ -66,13 +66,13 @@ module.exports = async (message) => {
 		);
 		context.fillStyle = '#6ED4BE';
 
-		
+
 		context.shadowColor = '#000000';
 		context.shadowBlur = 10;
 		context.shadowOffsetX = 5;
 		context.shadowOffsetY = 5;
 
-		
+
 		context.fillText(
 			`Rank: ${rank}/${totalPlayers}`,
 			canvas.width -
@@ -81,13 +81,13 @@ module.exports = async (message) => {
 			canvas.height / 3.25,
 		);
 
-		
+
 		context.shadowColor = 'rgba(0, 0, 0, 0)';
 		context.shadowBlur = 0;
 		context.shadowOffsetX = 0;
 		context.shadowOffsetY = 0;
 
-		
+
 		const textYSpacing = 27;
 		const textElements = [
 			`Player Name: ${player.playerName}`,
@@ -109,7 +109,7 @@ module.exports = async (message) => {
 			);
 		}
 
-		
+
 		context.beginPath();
 		context.arc(125, 125, 100, 0, Math.PI * 2, true);
 		context.closePath();

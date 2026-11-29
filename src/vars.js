@@ -1,7 +1,6 @@
 const config = require('../config.json');
 
 
-
 const readTestMode = (cfg) => String(cfg.testMode ?? cfg.isTestnet) === 'true';
 const isTestMode = readTestMode(config);
 
@@ -44,14 +43,11 @@ const attackPerLevel = (level) => Math.round(baseAttack * (1 + attackIncreasePer
 const defensePerLevel = (level) => baseDefense + levelDefenseMultiplier * (level - 1);
 
 
-
-
 const DUEL_HITS_TO_KILL = baseHealth / (baseAttack * attackMultiplier(1) - baseDefense);
 const healthPerLevel = (level) =>
 	Math.round(DUEL_HITS_TO_KILL * Math.max(attackPerLevel(level) * attackMultiplier(level) - defensePerLevel(level), 1));
 
 const legacyHealthPerLevel = (level) => baseHealth + levelHealthMultiplier * (level - 1);
-
 
 
 const MONSTER_HITS_TO_KILL = 4;

@@ -135,7 +135,7 @@ module.exports = {
 						);
 					}
 					else if (wallet_deposit) {
-						
+
 						if (wallet_deposit > balance.walletAmount) {
 							return interaction.editReply({
 								content: 'You do not have sufficient balance!',
@@ -153,7 +153,7 @@ module.exports = {
 						await interaction.editReply({ embeds: [embed] });
 					}
 					else if (wallet_withdraw) {
-						
+
 						if (wallet_withdraw > balance.bankAmount) {
 							return interaction.editReply({
 								content: 'You do not have sufficient balance!',
@@ -191,7 +191,7 @@ module.exports = {
 						);
 					}
 					else if (bank_deposit) {
-						
+
 						if (bank_deposit > balance.bankAmount) {
 							return interaction.editReply({
 								content: 'You do not have sufficient balance!',
@@ -210,7 +210,7 @@ module.exports = {
 						await interaction.editReply({ embeds: [embed1] });
 					}
 					else if (bank_withdraw) {
-						
+
 						if (bank_withdraw > balance.stakedAmount) {
 							return interaction.editReply({
 								content: 'You do not have sufficient balance!',
@@ -261,7 +261,7 @@ module.exports = {
 			}
 		}
 		catch (error) {
-			
+
 			if (error.message === 'insufficient funds') {
 				return interaction.editReply('You do not have sufficient balance!');
 			}

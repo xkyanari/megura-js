@@ -12,8 +12,6 @@ const {
 const { Form, FormField } = require('../src/db');
 
 
-
-
 const MAX_FIELDS = 5;
 
 const MAX_ANSWER = 1024;

@@ -7,7 +7,6 @@ const { Status } = require('discord.js');
 const { beat, startHeartbeat } = require('../functions/health');
 
 
-
 describe('health heartbeat', () => {
 	const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'health-')), 'alive');
 

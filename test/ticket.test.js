@@ -16,7 +16,6 @@ const GUILD = 'GT';
 const queue = new Queue(`ticketTest${Date.now()}`, redisURL);
 
 
-
 let worlds = 0;
 const makeWorld = ({ failCreate = false } = {}) => {
 	const prefix = `W${++worlds}CH`;
@@ -229,7 +228,7 @@ describe('tickets', () => {
 		assert.equal(world.channels.has(ticket.channelID), false);
 		assert.equal(await T.processTicketJob(world.client, job.data), false, 'already gone is fine');
 
-		
+
 		assert.match(lastText(await click(world, 'ticket-open', fakeMember('U5'))), /Your ticket is open/);
 	});
 

@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	
+
 	const Exploration = sequelize.define(
 		'Exploration',
 		{

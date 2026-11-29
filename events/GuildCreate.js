@@ -4,7 +4,6 @@ const sendLogs = require('../functions/logs');
 const { serverID } = require('../src/vars');
 
 
-
 module.exports = {
 	name: Events.GuildCreate,
 	async execute(guild) {

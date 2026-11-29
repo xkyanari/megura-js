@@ -91,7 +91,7 @@ test('readRecentLogs returns the newest entries first, across days, for that ser
 	fs.mkdirSync(LOG_DIR, { recursive: true });
 	fs.writeFileSync(path.join(LOG_DIR, `guildID${G}_2000-01-01.log`), 'old 1\nold 2\n');
 	fs.writeFileSync(path.join(LOG_DIR, `guildID${G}_2000-01-02.log`), 'new 1\nnew 2\n');
-	
+
 	fs.writeFileSync(path.join(LOG_DIR, 'guildIDHIST12_2000-01-03.log'), 'other server\n');
 
 	assert.deepEqual(await readRecentLogs(G, 3), ['new 2', 'new 1', 'old 2']);
@@ -125,7 +125,7 @@ test('/setup logs posts that change, and later ones, to the logs channel', async
 		options: { roles: { margaretha: role('M', 'Margaretha'), cerberon: role('C', 'Cerberon') } },
 		channels: [logs],
 	}));
-	
+
 	assert.equal(logs.sent.length, 1);
 });
 

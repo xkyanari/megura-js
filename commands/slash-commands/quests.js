@@ -26,7 +26,7 @@ module.exports = {
 			throw new Error('profile not found');
 		}
 
-		
+
 		await syncFaction(player, await Guild.findOne({ where: { guildID: guild.id } }), member);
 		const board = await questBoard(player);
 		const section = (period) => board.filter((quest) => quest.period === period).map(questLine).join('\n\n') || 'Nothing this time.';

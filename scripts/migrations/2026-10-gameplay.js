@@ -1,5 +1,3 @@
-
-
 const { Op, DataTypes } = require('sequelize');
 const { sequelize, Item, Shop } = require('../../src/db');
 const { SLOT_LIMITS, changeEquipment } = require('../../functions/equipment');
@@ -36,7 +34,7 @@ const planUnequips = async () => {
 	const byPlayer = new Map();
 	for (const item of equipped) {
 		const shopItem = shop.get(item.itemName);
-		
+
 		if (!shopItem) continue;
 		if (!byPlayer.has(item.accountID)) byPlayer.set(item.accountID, []);
 		byPlayer.get(item.accountID).push({ item, shopItem });

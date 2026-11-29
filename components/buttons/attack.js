@@ -9,7 +9,7 @@ module.exports = {
 		name: 'attack',
 	},
 	async execute(interaction) {
-		
+
 		const key = `${interaction.user.id}:${interaction.guildId ?? 'dm'}:attack`;
 		const claimed = await redis.set(key, Date.now() + COOLDOWN, 'PX', COOLDOWN, 'NX');
 		if (!claimed) {

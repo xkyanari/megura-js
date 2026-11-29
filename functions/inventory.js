@@ -5,7 +5,7 @@ const buttonPages = require('./paginator');
 module.exports = async (interaction) => {
 	const member = interaction.member;
 	const guild = interaction.guild;
-	const itemsPerPage = 3; 
+	const itemsPerPage = 3;
 
 	const player = await Player.findOne({
 		where: { discordID: member.id, guildID: guild.id },
@@ -50,7 +50,7 @@ module.exports = async (interaction) => {
 		const item = items[i];
 		const shopItem = await Shop.findOne({ where: { itemName: item.itemName } });
 		if (!shopItem) {
-			continue; 
+			continue;
 		}
 		const { item_ID, guildID } = shopItem;
 

@@ -1,5 +1,3 @@
-
-
 const { ensureTable, isApplied } = require('../migrate');
 const { sequelize, Player } = require('../../src/db');
 const { healthPerLevel, legacyHealthPerLevel } = require('../../src/vars');
@@ -7,7 +5,7 @@ const { healthPerLevel, legacyHealthPerLevel } = require('../../src/vars');
 const NAME = '2026-10-health-curve';
 
 const migrate = async ({ dryRun = false, log = console.log } = {}) => {
-	
+
 	if (await isApplied(sequelize, NAME)) {
 		log(`${NAME} has already been applied.`);
 		return 0;

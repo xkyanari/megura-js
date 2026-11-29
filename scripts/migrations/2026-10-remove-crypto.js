@@ -1,5 +1,3 @@
-
-
 const { ensureTable, isApplied } = require('../migrate');
 const { sequelize, Shop } = require('../../src/db');
 
@@ -8,7 +6,7 @@ const PLAYER_COLUMNS = ['linked', 'walletAddress', 'contractAddress', 'tokenID']
 const OLD_CATEGORIES = ['whitelist', 'nfts', 'crypto'];
 
 const migrate = async ({ dryRun = false, log = console.log } = {}) => {
-	
+
 	if (await isApplied(sequelize, NAME)) {
 		log(`${NAME} has already been applied.`);
 		return;
@@ -21,7 +19,7 @@ const migrate = async ({ dryRun = false, log = console.log } = {}) => {
 	log(`Move ${items} shop item(s) from ${OLD_CATEGORIES.join('/')} to digital`);
 	if (dryRun) return;
 
-	
+
 	for (const column of columns) await sequelize.getQueryInterface().removeColumn('Player', column);
 	await ensureTable(sequelize);
 	await sequelize.transaction(async (transaction) => {

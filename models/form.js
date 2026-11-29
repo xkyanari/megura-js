@@ -11,18 +11,18 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.STRING,
 				allowNull: false,
 			},
-			
+
 			title: {
 				type: DataTypes.STRING(45),
 				allowNull: false,
 			},
 			description: DataTypes.STRING(1024),
-			
+
 			responseChannelID: {
 				type: DataTypes.STRING,
 				allowNull: false,
 			},
-			
+
 			channelID: DataTypes.STRING,
 			messageID: DataTypes.STRING,
 		},

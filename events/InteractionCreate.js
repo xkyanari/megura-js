@@ -5,7 +5,6 @@ const logger = require('../src/logger');
 const redis = require('../redis');
 
 
-
 const MAX_CONSECUTIVE_COMMANDS = 10;
 const TOLERANCE = 1000;
 
@@ -83,7 +82,7 @@ const handleCommand = async (interaction) => {
 		return interaction.reply({ content: UNAVAILABLE, flags: 64 });
 	}
 
-	
+
 	if (!interaction.guildId && !command.dm) {
 		return interaction.reply({ content: 'Please use this command in a server.', flags: 64 });
 	}
@@ -119,14 +118,14 @@ const handleCommand = async (interaction) => {
 
 	logUsage(interaction, 'Command', command.data.name);
 
-	
+
 	await redis.set(cooldownKey, Date.now() + command.cooldown, 'PX', command.cooldown);
 
 	try {
 		await command.execute(interaction);
 	}
 	catch (error) {
-		
+
 		await redis.del(cooldownKey);
 		await errorReply(interaction, interaction.commandName, error);
 	}
@@ -140,7 +139,7 @@ const handleComponent = async (interaction, collection, kind) => {
 		return;
 	}
 
-	
+
 	if (component.isEnabled && !component.isEnabled()) {
 		return interaction.reply({ content: UNAVAILABLE, flags: 64 });
 	}
@@ -185,7 +184,7 @@ const handleAutocomplete = async (interaction) => {
 		await command.autocomplete(interaction);
 	}
 	catch (error) {
-		
+
 		console.error(error);
 	}
 };
@@ -213,7 +212,7 @@ module.exports = {
 			}
 		}
 		catch (error) {
-			
+
 			console.error(error);
 		}
 	},

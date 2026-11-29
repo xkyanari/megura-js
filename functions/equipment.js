@@ -2,7 +2,6 @@ const { Op } = require('sequelize');
 const { sequelize, Player, Item, Shop } = require('../src/db');
 
 
-
 const SLOT_LIMITS = { weapons: 1, armor: 3, miscellaneous: 1 };
 const MAX_EQUIPPED_KINDS = Object.values(SLOT_LIMITS).reduce((sum, n) => sum + n, 0);
 const DEFAULTS = { weapons: ['weapon', 'Basic Sword'], armor: ['armor', 'Basic Clothes'] };
@@ -35,7 +34,7 @@ const changeEquipment = (accountID, itemID, amount, equip) => {
 
 	return sequelize.transaction(async (transaction) => {
 		const player = await Player.findByPk(accountID, { transaction, lock: transaction.LOCK.UPDATE });
-		
+
 		const shopItem = await Shop.findOne({ where: { item_ID: itemID, guildID: null }, transaction });
 		const item = shopItem && await Item.findOne({
 			where: { accountID, itemName: shopItem.itemName },

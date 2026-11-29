@@ -1,5 +1,3 @@
-
-
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 const { Player, Iura, Guild, Brawl } = require('../src/db');

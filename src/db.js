@@ -8,7 +8,6 @@ const {
 } = require('../config.json');
 
 
-
 const sequelize = new Sequelize(mysql_dbname, mysql_dbuser, mysql_dbpass, {
 	host: mysql_host,
 	port: mysql_port,
@@ -48,7 +47,6 @@ RolePanel.hasMany(RolePanelRole, { as: 'roles', foreignKey: 'panelId', onDelete:
 Form.hasMany(FormField, { as: 'fields', foreignKey: 'formId', onDelete: 'CASCADE' });
 
 
-
 const { Op } = Sequelize;
 
 const IURA_COLUMNS = {
@@ -62,8 +60,6 @@ const assertAmount = (amount) => {
 		throw new Error('invalid amount');
 	}
 };
-
-
 
 
 async function moveIura(accountID, from, to, amount, transaction) {
@@ -88,7 +84,6 @@ async function moveIura(accountID, from, to, amount, transaction) {
 }
 
 
-
 async function escrowOres(discordID, guildID, amount, transaction) {
 	assertAmount(amount);
 
@@ -100,7 +95,6 @@ async function escrowOres(discordID, guildID, amount, transaction) {
 
 	await Guild.increment({ walletAmount: amount }, { where: { guildID }, transaction });
 }
-
 
 
 async function releaseOres(discordID, guildID, amount, transaction) {
@@ -175,14 +169,14 @@ Reflect.defineProperty(Player.prototype, 'addItem', {
 
 		if (!shopItem) return;
 
-		
+
 		return sequelize.transaction(async (transaction) => {
 			await Player.findByPk(this.accountID, { transaction, lock: transaction.LOCK.UPDATE });
 			const [added] = await Item.increment(
 				{ quantity: amount },
 				{ where: { accountID: this.accountID, itemName: item }, transaction },
 			);
-			
+
 			const count = Array.isArray(added) ? added[1] : added;
 			if (!count) {
 				await Item.create({ accountID: this.accountID, itemName: item, quantity: amount }, { transaction });
@@ -190,7 +184,6 @@ Reflect.defineProperty(Player.prototype, 'addItem', {
 		});
 	},
 });
-
 
 
 Reflect.defineProperty(Shop, 'addItem', {
@@ -294,7 +287,7 @@ Reflect.defineProperty(Player.prototype, 'updateStats', {
 					this.armor = itemName;
 				}
 
-				
+
 				await Item.increment(
 					{ equippedAmount: amount },
 					{ where: { accountID: this.accountID, itemName } },
@@ -313,7 +306,7 @@ Reflect.defineProperty(Player.prototype, 'updateStats', {
 					this.armor = 'Basic Clothes';
 				}
 
-				
+
 				await Item.decrement(
 					{ equippedAmount: amount },
 					{ where: { accountID: this.accountID, itemName } },

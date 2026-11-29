@@ -8,7 +8,6 @@ const { recordProgress, completedLines } = require('./quests');
 const levelcheck = require('./levelup');
 
 
-
 const PAYOUT_SHARE = 0.15;
 const MAX_PAYOUT_PER_LEVEL = 500;
 const MIN_WALLET = 100;
@@ -44,7 +43,7 @@ const duelRefusal = (challenger, target, targetUser) => {
 
 
 const settleDuel = ({ winner, loser, challengerWon }) => sequelize.transaction(async (transaction) => {
-	
+
 	const wallets = await Iura.findAll({
 		where: { accountID: [winner.accountID, loser.accountID] },
 		order: [['accountID', 'ASC']],
@@ -106,7 +105,7 @@ const runDuel = async (interaction, targetUser, { delay = wait, random = Math.ra
 	await interaction.channel.send({ embeds: [new EmbedBuilder().setColor(0xcd7f32).setDescription('Starting in 10 seconds...')] });
 	await delay(10000);
 
-	
+
 	const [first, second] = random() < 0.5 ? [challenger, target] : [target, challenger];
 	const winner = await simulateBattle(interaction, first, second);
 	if (winner !== challenger && winner !== target) return;

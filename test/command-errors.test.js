@@ -1,5 +1,3 @@
-
-
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert');
 const { Collection } = require('discord.js');
@@ -79,7 +77,7 @@ test('a command that fails mid-way answers with the error embed and clears its c
 	await Iura.create({ accountID: player.accountID, walletAmount: 0 });
 	const interaction = commandInteraction(daily, { userId: 'D1' });
 
-	
+
 	await quietly(() => handler.execute(interaction));
 
 	assert.match(lastText(interaction), /Error executing `daily`/);

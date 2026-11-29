@@ -5,7 +5,7 @@ module.exports = {
 		.setName('support')
 		.setDescription('Join our Support Server!'),
 	cooldown: 3000,
-	
+
 	dm: true,
 	async execute(interaction) {
 

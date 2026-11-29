@@ -1,5 +1,3 @@
-
-
 const env = process.env;
 
 module.exports = {
@@ -24,6 +22,6 @@ module.exports = {
 	dblApiKey: '',
 	dblWebhookSecret: 'test',
 	topWebhookSecret: 'test',
-	
+
 	testMode: false,
 };
