@@ -2,8 +2,6 @@ const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFl
 const { RolePanel, RolePanelRole } = require('../src/db');
 
 
-
-
 const MAX_ROLES = 25;
 
 const CUSTOM_EMOJI = /^<a?:\w{2,32}:\d{17,20}>$/;

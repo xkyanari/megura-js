@@ -7,7 +7,7 @@ GlobalFonts.registerFromPath('./assets/fonts/Montserrat-Bold.ttf', 'Montserrat')
 
 module.exports = async (interaction, player1, player2) => {
 	try {
-		
+
 		const canvas = createCanvas(480, 270);
 		const context = canvas.getContext('2d');
 
@@ -20,7 +20,7 @@ module.exports = async (interaction, player1, player2) => {
 
 		context.save();
 
-		
+
 		context.beginPath();
 		context.arc(129.5, 135.5, 64.5, 0, Math.PI * 2, true);
 		context.closePath();
@@ -44,14 +44,14 @@ module.exports = async (interaction, player1, player2) => {
 		context.restore();
 		context.save();
 
-		
+
 		context.font = 'bold 20px Montserrat';
 		context.fillStyle = '#cd7f32';
 		context.textAlign = 'center';
 
 		context.fillText(player1.playerName, 129.5, 220);
 
-		
+
 		context.beginPath();
 		context.arc(347.5, 135.5, 64.5, 0, Math.PI * 2, true);
 		context.closePath();
@@ -76,7 +76,7 @@ module.exports = async (interaction, player1, player2) => {
 
 		context.restore();
 
-		
+
 		context.font = 'bold 20px Montserrat';
 		context.fillStyle = '#cd7f32';
 		context.textAlign = 'center';

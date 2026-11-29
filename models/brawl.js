@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.INTEGER,
 				allowNull: false,
 			},
-			
+
 			currency: {
 				type: DataTypes.ENUM('iura', 'ores'),
 				allowNull: false,

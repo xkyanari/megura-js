@@ -2,7 +2,6 @@ const winston = require('winston');
 require('winston-daily-rotate-file');
 
 
-
 const consoleTransport = new winston.transports.Console();
 
 const errorTransport = new winston.transports.DailyRotateFile({

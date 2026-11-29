@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	
+
 	const FactionScore = sequelize.define(
 		'FactionScore',
 		{
@@ -12,12 +12,12 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.STRING,
 				allowNull: false,
 			},
-			
+
 			faction: {
 				type: DataTypes.STRING(32),
 				allowNull: false,
 			},
-			
+
 			weekKey: {
 				type: DataTypes.STRING(16),
 				allowNull: false,

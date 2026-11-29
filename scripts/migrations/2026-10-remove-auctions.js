@@ -1,5 +1,3 @@
-
-
 const { ensureTable, isApplied } = require('../migrate');
 const { sequelize } = require('../../src/db');
 
@@ -9,7 +7,7 @@ const TABLES = ['Bid', 'Auction', 'AuctionClosure', 'AuctionItem', 'User'];
 const GUILD_COLUMNS = ['auctionChannelID', 'auctionwebhookId', 'auctionwebhookToken'];
 
 const migrate = async ({ dryRun = false, log = console.log } = {}) => {
-	
+
 	if (await isApplied(sequelize, NAME)) {
 		log(`${NAME} has already been applied.`);
 		return;
@@ -25,7 +23,7 @@ const migrate = async ({ dryRun = false, log = console.log } = {}) => {
 	log(`Drop Guild columns: ${columns.join(', ') || 'none left'}`);
 	if (dryRun) return;
 
-	
+
 	for (const table of tables) await queryInterface.dropTable(table);
 	for (const column of columns) await queryInterface.removeColumn('Guild', column);
 	await ensureTable(sequelize);

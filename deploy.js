@@ -21,9 +21,9 @@ const collectCommands = () => fs
 			console.log(`[WARNING] The slash command at ${file} is missing a required "data" property.`);
 			return [];
 		}
-		
+
 		if (command.isEnabled && !command.isEnabled()) return [];
-		
+
 		return [{ ...command.data.toJSON(), dm_permission: Boolean(command.dm) }];
 	});
 
@@ -43,31 +43,6 @@ const deploy = async () => {
 			{ body: commands },
 		);
 
-		
-		
-
-		
-		
-		
-		
-		
-		
-
-		
-		
-		
-		
-
-		
-		
-		
-		
-		
-
-		
-		
-		
-		
 
 		console.log(
 			`Successfully reloaded ${commands.length} application (/) commands.`,
@@ -78,7 +53,6 @@ const deploy = async () => {
 		process.exitCode = 1;
 	}
 };
-
 
 
 if (require.main === module) deploy().finally(() => process.exit());

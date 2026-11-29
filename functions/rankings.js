@@ -3,7 +3,6 @@ const { sequelize, Player, QuestProgress, Exploration } = require('../src/db');
 const { weekKey, thisWeekKeys } = require('./period');
 
 
-
 const TOP = 10;
 
 const top = (sql, replacements) => sequelize.query(sql, { replacements, type: QueryTypes.SELECT })

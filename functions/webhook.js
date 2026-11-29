@@ -3,20 +3,19 @@ const { Guild } = require('../src/db');
 const { dahliaAvatar, dahliaName } = require('../src/vars');
 
 
-
 const changeChannel = async (interaction, guildID, channelID, fieldsToUpdate) => {
 	const channel = interaction.client.channels.cache.get(channelID)
 		?? await interaction.client.channels.fetch(channelID);
 
-	
+
 	const existingWebhooks = await channel.fetchWebhooks();
 
-	
+
 	for (const [, webhook] of existingWebhooks) {
 		await webhook.delete();
 	}
 
-	
+
 	const webhook = await channel.createWebhook({
 		name: fieldsToUpdate.webhookName,
 		avatar: dahliaAvatar,
@@ -44,7 +43,7 @@ const brawlStatus = async (guildID, challengerId, acceptorId, status, challenger
 
 		const webhookClient = new WebhookClient({ id: guild.brawlwebhookId, token: guild.brawlwebhookToken });
 
-		
+
 		const scoreEmojis = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
 		const challengerEmojiScore = scoreEmojis[challengerScore];
 		const acceptorEmojiScore = scoreEmojis[acceptorScore];

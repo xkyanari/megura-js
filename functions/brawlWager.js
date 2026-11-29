@@ -2,7 +2,6 @@ const { sequelize, Brawl, Player, moveIura, escrowOres, releaseOres } = require(
 const { isTestMode } = require('../src/vars');
 
 
-
 const escrow = !isTestMode;
 
 const findAccount = (discordID, guildID, transaction) =>
@@ -32,7 +31,6 @@ const payOut = async (currency, discordID, guildID, amount, transaction) => {
 };
 
 
-
 const openBrawl = async ({ listingId, challengerId, guildID, wager }) => {
 	return sequelize.transaction(async (transaction) => {
 		if (await Brawl.count({ where: { listingId }, transaction })) {
@@ -45,7 +43,6 @@ const openBrawl = async ({ listingId, challengerId, guildID, wager }) => {
 
 const lockBrawl = (listingId, transaction) =>
 	Brawl.findOne({ where: { listingId }, transaction, lock: transaction.LOCK.UPDATE });
-
 
 
 const acceptBrawl = async (listingId, acceptorId, guildID) => {

@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
 				allowNull: false,
 			},
 			description: DataTypes.STRING(1024),
-			
+
 			channelID: DataTypes.STRING,
 			messageID: DataTypes.STRING,
 		},

@@ -142,7 +142,7 @@ module.exports = {
 
 				await interaction.deferReply({ flags: 64 });
 
-				
+
 				await logSetupChange(interaction, 'reset all server configuration');
 
 				await guildCheck.update({

@@ -52,7 +52,7 @@ const showCaptcha = async (interaction) => {
 		});
 	}
 
-	
+
 	await interaction.deferReply({ flags: 64 });
 	await sweepExpiredImages().catch((error) => console.error('Could not clean up captcha images:', error));
 

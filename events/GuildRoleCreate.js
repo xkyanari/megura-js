@@ -2,7 +2,6 @@ const { Events, EmbedBuilder } = require('discord.js');
 const sendLogs = require('../functions/logs');
 
 
-
 module.exports = {
 	name: Events.GuildRoleCreate,
 	async execute(role) {

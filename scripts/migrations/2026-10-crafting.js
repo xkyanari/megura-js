@@ -1,5 +1,3 @@
-
-
 const { DataTypes } = require('sequelize');
 const { sequelize, Shop } = require('../../src/db');
 const shopItems = require('../../assets/item_db.json');

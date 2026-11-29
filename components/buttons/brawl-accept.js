@@ -31,7 +31,7 @@ module.exports = {
 
 		const challenger = result.brawl;
 
-		
+
 		try {
 			await interaction.client.brawlQueue.add(
 				{ type: 'settle', listingId, guildID },
@@ -48,25 +48,25 @@ module.exports = {
 				type: ChannelType.GuildText,
 				permissionOverwrites: [
 					{
-						id: interaction.guild.id, 
+						id: interaction.guild.id,
 						deny: [PermissionFlagsBits.ViewChannel],
 					},
 					{
-						id: challenger.challengerId, 
+						id: challenger.challengerId,
 						allow: [
 							PermissionFlagsBits.ViewChannel,
 							PermissionFlagsBits.SendMessages,
 						],
 					},
 					{
-						id: interaction.member.id, 
+						id: interaction.member.id,
 						allow: [
 							PermissionFlagsBits.ViewChannel,
 							PermissionFlagsBits.SendMessages,
 						],
 					},
 					{
-						id: interaction.client.user.id, 
+						id: interaction.client.user.id,
 						allow: [
 							PermissionFlagsBits.ViewChannel,
 							PermissionFlagsBits.ManageChannels,
@@ -81,7 +81,7 @@ module.exports = {
 			await simulateBrawl(interaction, brawl_channel, challenger.challengerId, interaction.member.id);
 		}
 		catch (error) {
-			
+
 			await settleBrawl(listingId, guildID, null);
 			throw error;
 		}

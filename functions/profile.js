@@ -49,7 +49,7 @@ module.exports = async (interaction, member, { now = Date.now() } = {}) => {
 	}
 
 	const guildRow = await Guild.findOne({ where: { guildID: guild.id } });
-	
+
 	const faction = await syncFaction(player, guildRow, member.id === interaction.user.id ? interaction.member : null);
 	const [location, questsDone, places, points] = await Promise.all([
 		currentLocation(player.accountID),

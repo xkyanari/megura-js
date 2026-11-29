@@ -24,7 +24,7 @@ module.exports = (sequelize, DataTypes) => {
 				defaultValue: 0,
 				allowNull: false,
 			},
-			
+
 			upgradeLevel: {
 				type: DataTypes.INTEGER,
 				defaultValue: 0,

@@ -21,9 +21,8 @@ module.exports = (sequelize, DataTypes) => {
 				allowNull: false,
 				defaultValue: 'open',
 			},
-			
-			
-			
+
+
 			openSlot: {
 				type: DataTypes.STRING(8),
 				defaultValue: 'open',

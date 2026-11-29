@@ -18,8 +18,8 @@ const client = new Client({
 		GatewayIntentBits.DirectMessageTyping,
 		GatewayIntentBits.DirectMessageReactions,
 	],
-	
-	
+
+
 	sweepers: {
 		...Options.DefaultSweeperSettings,
 		messages: {
@@ -37,7 +37,6 @@ client.buttons = new Collection();
 client.menus = new Collection();
 client.modals = new Collection();
 client.cooldown = new Collection();
-
 
 
 const slashCommandsPath = path.join(__dirname, 'commands', 'slash-commands');
@@ -59,7 +58,6 @@ for (const file of slashCommandFiles) {
 }
 
 
-
 const eventsPath = path.join(__dirname, 'events');
 const eventFiles = fs
 	.readdirSync(eventsPath)
@@ -77,7 +75,6 @@ for (const file of eventFiles) {
 }
 
 
-
 const componentsPath = path.join(__dirname, 'components');
 const componentFolders = fs.readdirSync(componentsPath);
 for (const folder of componentFolders) {
@@ -89,7 +86,7 @@ for (const folder of componentFolders) {
 	const { buttons, menus, modals } = client;
 
 	switch (
-		folder 
+		folder
 	) {
 		case 'buttons':
 			for (const file of componentFiles) {
@@ -98,7 +95,7 @@ for (const folder of componentFolders) {
 			}
 			break;
 
-			
+
 		case 'menus':
 			for (const file of componentFiles) {
 				const menu = require(path.join(folderPath, file));
@@ -106,7 +103,7 @@ for (const folder of componentFolders) {
 			}
 			break;
 
-			
+
 		case 'modals':
 			for (const file of componentFiles) {
 				const modal = require(path.join(folderPath, file));

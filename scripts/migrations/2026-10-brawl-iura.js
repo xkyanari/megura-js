@@ -1,5 +1,3 @@
-
-
 const { DataTypes } = require('sequelize');
 const { ensureTable, isApplied } = require('../migrate');
 const { sequelize } = require('../../src/db');
@@ -7,7 +5,7 @@ const { sequelize } = require('../../src/db');
 const NAME = '2026-10-brawl-iura';
 
 const migrate = async ({ dryRun = false, log = console.log } = {}) => {
-	
+
 	if (await isApplied(sequelize, NAME)) {
 		log(`${NAME} has already been applied.`);
 		return;
@@ -19,10 +17,7 @@ const migrate = async ({ dryRun = false, log = console.log } = {}) => {
 	log(hasColumn ? 'Brawl.currency already exists' : `Add Brawl.currency and mark ${count} existing brawl(s) as ores`);
 	if (dryRun) return;
 
-	
-	
-	
-	
+
 	const column = (defaultValue) => ({ type: DataTypes.ENUM('iura', 'ores'), allowNull: false, defaultValue });
 	if (!hasColumn) await queryInterface.addColumn('Brawl', 'currency', column('ores'));
 	await queryInterface.changeColumn('Brawl', 'currency', column('iura'));

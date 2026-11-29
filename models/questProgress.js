@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-	
+
 	const QuestProgress = sequelize.define(
 		'QuestProgress',
 		{
@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.INTEGER,
 				allowNull: false,
 			},
-			
+
 			periodKey: {
 				type: DataTypes.STRING(16),
 				allowNull: false,

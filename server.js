@@ -19,10 +19,8 @@ const isAuthorized = (header, secret) => {
 const app = express();
 
 
-
 const trustProxy = Number(process.env.TRUST_PROXY);
 if (Number.isInteger(trustProxy) && trustProxy > 0) app.set('trust proxy', trustProxy);
-
 
 
 const limiter = rateLimit({

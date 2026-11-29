@@ -40,7 +40,7 @@ module.exports = {
 				.setStyle(ButtonStyle.Primary),
 		);
 
-		
+
 		let listingId;
 		for (let attempt = 1; !listingId; attempt++) {
 			const candidate = await generateId(5);
@@ -68,13 +68,12 @@ module.exports = {
 			message = await interaction.fetchReply();
 		}
 		catch (error) {
-			
+
 			await expireBrawl(listingId, guildID);
 			throw error;
 		}
 
-		
-		
+
 		try {
 			await interaction.client.brawlQueue.add(
 				{ type: 'expire', listingId, guildID, channelId: message.channelId, messageId: message.id },

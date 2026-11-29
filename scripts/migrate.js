@@ -1,5 +1,3 @@
-
-
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -37,7 +35,7 @@ const isApplied = async (sequelize, name) => {
 };
 
 const runMigrations = async ({ sequelize, dir = MIGRATIONS_DIR, dryRun = false, log = console.log } = {}) => {
-	
+
 	if (!dryRun) await ensureTable(sequelize);
 	const [rows] = await hasTable(sequelize) ? await sequelize.query(`SELECT \`name\` FROM \`${TABLE}\``) : [[]];
 	const done = new Set(rows.map((row) => row.name));
@@ -61,7 +59,7 @@ const runMigrations = async ({ sequelize, dir = MIGRATIONS_DIR, dryRun = false, 
 			for (const statement of sqlStatements(fs.readFileSync(migration.file, 'utf8'))) await sequelize.query(statement);
 		}
 		if (!dryRun) {
-			
+
 			await sequelize.query(`INSERT IGNORE INTO \`${TABLE}\` (\`name\`, \`appliedAt\`) VALUES (?, NOW())`, { replacements: [migration.name] });
 		}
 		applied.push(migration.name);

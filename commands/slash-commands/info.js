@@ -5,7 +5,7 @@ module.exports = {
 		.setName('info')
 		.setDescription('List of Commands'),
 	cooldown: 3000,
-	
+
 	dm: true,
 	async execute(interaction) {
 

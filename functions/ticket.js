@@ -14,8 +14,6 @@ const { sequelize, Ticket, TicketConfig } = require('../src/db');
 const sendLogs = require('./logs');
 
 
-
-
 const DELETE_DELAY = 10 * 1000;
 
 const MEMBER_PERMISSIONS = [
@@ -88,7 +86,7 @@ const openTicket = async (interaction) => {
 		if (await channelExists(client, existing.channelID)) {
 			return { ok: false, reason: 'already open', channelId: existing.channelID };
 		}
-		
+
 		await closeTicket(existing.id, null);
 	}
 
@@ -113,7 +111,7 @@ const openTicket = async (interaction) => {
 		});
 	}
 	catch (error) {
-		
+
 		await ticket.destroy();
 		throw error;
 	}

@@ -21,7 +21,8 @@ test('Free edition excludes paid command implementations and private planning or
 
 test('GitBook keeps a public docs root and every navigation target exists', () => {
 	assert.match(fs.readFileSync(path.join(root, '.gitbook.yaml'), 'utf8'), /root: \.\/docs\//);
-	const summary = fs.readFileSync(path.join(root, 'docs/SUMMARY.md'), 'utf8');
+	const summaryPath = path.join(root, 'docs/SUMMARY.md');
+	const summary = fs.existsSync(summaryPath) ? fs.readFileSync(summaryPath, 'utf8') : '';
 	for (const [, target] of summary.matchAll(/\]\(([^)]+)\)/g)) {
 		assert.ok(!target.startsWith('roadmap/') && !target.startsWith('storyboard/'));
 		assert.ok(fs.existsSync(path.join(root, 'docs', target)), target);

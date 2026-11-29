@@ -53,7 +53,6 @@ const writeLogs = async (guildId, logEntry) => {
 };
 
 
-
 const readRecentLogs = async (guildId, count) => {
 	const resolvedLogDir = getResolvedLogDir();
 	let files;
@@ -65,7 +64,7 @@ const readRecentLogs = async (guildId, count) => {
 		throw error;
 	}
 
-	
+
 	const guildFiles = files
 		.filter((file) => file.startsWith(logFilePrefix(guildId)) && file.endsWith('.log'))
 		.sort()
@@ -79,7 +78,6 @@ const readRecentLogs = async (guildId, count) => {
 	}
 	return entries.slice(0, count);
 };
-
 
 
 const sendLogs = async (client, guildId, embed, logEntry) => {

@@ -85,10 +85,10 @@ module.exports = async (interaction, channelID) => {
 
 	try {
 		let sentMessage;
-		let sentMessageID = guild.verifyMessageID; 
+		let sentMessageID = guild.verifyMessageID;
 
 		if (sentMessageID) {
-			
+
 			sentMessage = await verifyChannel.messages.fetch(sentMessageID).catch(() => null);
 			if (sentMessage) {
 				await sentMessage.edit({
@@ -100,7 +100,7 @@ module.exports = async (interaction, channelID) => {
 
 		if (!sentMessage) {
 			sentMessage = await verifyChannel.send({ embeds: [embed], components: [button] });
-			sentMessageID = sentMessage.id; 
+			sentMessageID = sentMessage.id;
 		}
 
 		await Guild.update(

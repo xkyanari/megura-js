@@ -4,7 +4,6 @@ const recipes = require('../assets/recipes.json');
 const materials = require('../assets/materials.json');
 
 
-
 const MAX_UPGRADE = 5;
 
 const UPGRADE_CHANCE = [1, 0.9, 0.75, 0.6, 0.45];
@@ -48,7 +47,7 @@ const takeItem = async (accountID, itemName, amount, transaction) => {
 	const item = await Item.findOne({ where: { accountID, itemName }, transaction, lock: transaction.LOCK.UPDATE });
 	if (!item || item.quantity < amount) return false;
 	const quantity = item.quantity - amount;
-	
+
 	await item.update({ quantity, ...(quantity + item.equippedAmount === 0 ? { upgradeLevel: 0 } : {}) }, { transaction });
 	return true;
 };
@@ -101,7 +100,7 @@ const upgradeItem = (accountID, itemID, { ward = false, random = Math.random } =
 	const level = success ? to : (to >= DROP_FROM && !wardUsed ? from - 1 : from);
 	if (level !== from) {
 		await item.update({ upgradeLevel: level }, { transaction });
-		
+
 		if (item.equippedAmount > 0) {
 			const before = statsFor(shopItem, from);
 			const after = statsFor(shopItem, level);

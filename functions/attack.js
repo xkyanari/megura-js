@@ -90,7 +90,7 @@ const executeAttack = async (interaction, { delay, ambush = false } = {}) => {
 		throw new Error('profile not found');
 	}
 
-	
+
 	const location = await currentLocation(player.accountID);
 	const monster = await monsterAt(location);
 	if (!monster) {
@@ -105,12 +105,12 @@ const executeAttack = async (interaction, { delay, ambush = false } = {}) => {
 		playerName: player.playerName,
 		level: player.level,
 		totalHealth: player.totalHealth,
-		
+
 		totalAttack: rival ? Math.round(player.totalAttack * (1 + RIVAL_DAMAGE_BONUS)) : player.totalAttack,
 		totalDefense: player.totalDefense,
 	};
 	const monsterObj = { playerName: monster.monsterName, ...monsterStats(monster, player.level) };
-	
+
 	if (location?.rewardBonus) {
 		monsterObj.iuraDropped = Math.round(monsterObj.iuraDropped * (1 + location.rewardBonus));
 		monsterObj.expDropped = Math.round(monsterObj.expDropped * (1 + location.rewardBonus));
@@ -178,7 +178,7 @@ const executeAttack = async (interaction, { delay, ambush = false } = {}) => {
 		components: [resultButtons()],
 	});
 
-	
+
 	await player.reload();
 	if (player.expGained >= expPoints(player.level)) {
 		const levelUp = await leveling(player.guildID, player.discordID);

@@ -93,7 +93,7 @@ module.exports = {
 				found = await E.search(player);
 			}
 			catch (error) {
-				
+
 				await redis.del(key);
 				throw error;
 			}

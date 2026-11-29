@@ -1,7 +1,6 @@
 const { sequelize, Player, Item, Shop, moveIura } = require('../src/db');
 
 
-
 const SELL_SHARE = 0.4;
 
 const sellPrice = (price) => Math.max(Math.floor(price * SELL_SHARE), 1);
@@ -12,7 +11,7 @@ const sellItem = (accountID, itemID, amount) => {
 
 	return sequelize.transaction(async (transaction) => {
 		await Player.findByPk(accountID, { transaction, lock: transaction.LOCK.UPDATE });
-		
+
 		const shopItem = await Shop.findOne({ where: { item_ID: itemID, guildID: null }, transaction });
 		if (!shopItem) return { ok: false, reason: 'not found' };
 
@@ -25,7 +24,7 @@ const sellItem = (accountID, itemID, amount) => {
 
 		const total = sellPrice(shopItem.price) * amount;
 		const quantity = item.quantity - amount;
-		
+
 		await item.update({ quantity, ...(quantity + item.equippedAmount === 0 ? { upgradeLevel: 0 } : {}) }, { transaction });
 		await moveIura(accountID, null, 'wallet', total, transaction);
 		await Player.increment({ iuraEarned: total, itemsTraded: amount }, { where: { accountID }, transaction });

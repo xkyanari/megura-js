@@ -59,7 +59,7 @@ describe('travel', () => {
 });
 
 describe('search', () => {
-	
+
 	test('each kind of find', async () => {
 		const player = await makePlayer('S1', { level: 4 });
 		const item = await E.search(player, { random: sequence(0.1, 0, 0) });
@@ -70,7 +70,7 @@ describe('search', () => {
 		assert.deepEqual([iura.type, iura.amount], ['iura', 10 * 4]);
 		assert.equal(await walletOf(player), 40);
 
-		
+
 		const material = await E.search(player, { random: sequence(0.55, 0.9, 0.5) });
 		assert.deepEqual([material.type, material.item, material.amount], ['material', 'Rough Hide', 3]);
 		assert.equal((await Item.findOne({ where: { accountID: player.accountID, itemName: 'Rough Hide' } })).quantity, 3);
@@ -83,7 +83,7 @@ describe('search', () => {
 
 	test('an item find always gives an item, whatever the monster drop chance would say', async () => {
 		const player = await makePlayer('S3');
-		
+
 		for (let i = 0; i < 5; i++) {
 			const found = await E.search(player, { random: sequence(0.1, 0.9, 0.9) });
 			assert.equal(found.type, 'item');
@@ -113,7 +113,7 @@ describe('/attack while exploring', () => {
 		}, { delay: noWait, ambush: true });
 
 		const embed = rec.calls.at(-1)[1].embeds[0].data;
-		
+
 		assert.match(embed.title, /^⚠️ Ambush! A Volcanic Golem attacks!.*· Traveler's Rest$/);
 		const golem = mobs.find((mob) => mob.monsterName === 'Volcanic Golem');
 		const bonus = E.locationNamed('Traveler\'s Rest').rewardBonus;

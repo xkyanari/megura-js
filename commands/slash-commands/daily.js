@@ -24,7 +24,7 @@ module.exports = {
 			limit: 1,
 		});
 		if (!quest.length) {
-			
+
 			throw new Error('no daily quests configured');
 		}
 

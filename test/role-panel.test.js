@@ -223,7 +223,7 @@ describe('/roles and the role buttons', () => {
 		assert.match(lastText(await add('GAMER', { strings: { emoji: 'gamer' } })), /doesn't look like an emoji/);
 		assert.equal(await RolePanelRole.count({ where: { panelId: panel.id } }), 0);
 
-		
+
 		assert.match(lastText(await add('MOD', { member: fakeMember('OWNER', 0) })), /Added/);
 
 		await RolePanelRole.bulkCreate(Array.from({ length: R.MAX_ROLES - 1 }, (_, i) => ({ panelId: panel.id, roleId: `X${i}`, label: 'x' })));
@@ -236,9 +236,9 @@ describe('/roles and the role buttons', () => {
 		await RolePanelRole.create({ panelId: panel.id, roleId: 'ART', label: 'Art' });
 		const member = fakeMember('U2');
 
-		
+
 		assert.match(await click(client, `role-toggle:${panel.id}:ADMIN`, member), /no longer on this panel/);
-		
+
 		const other = { ...fakeGuild(), id: 'OTHER' };
 		assert.match(await click(client, `role-toggle:${panel.id}:ART`, member, other), /no longer on this panel/);
 
