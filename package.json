@@ -43,7 +43,7 @@
     "winston-daily-rotate-file": "^4.7.1"
   },
   "devDependencies": {
-    "eslint": "^8.48.0",
+    "eslint": "^10.16.0",
     "eslint-config-google": "^0.14.0"
   },
   "overrides": {
