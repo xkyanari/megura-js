@@ -22,7 +22,7 @@
     "@bull-board/api": "^5.8.0",
     "@bull-board/express": "^5.8.0",
     "@napi-rs/canvas": "^0.1.44",
-    "body-parser": "^1.20.6",
+    "body-parser": "^1.20.9",
     "bull": "^4.11.3",
     "captcha-canvas": "^3.4.0",
     "cloudinary": "^2.10.1",
